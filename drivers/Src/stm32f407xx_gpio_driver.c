@@ -77,7 +77,13 @@ void GPIO_Init(GPIO_handle_t *pGPIOHandle){
 		pGPIOHandle->pGPIOx->MODER &=~ (0x3 << (2 * pGPIOHandle->GPIO_cnfg.GPIO_PinNumber));
 		pGPIOHandle->pGPIOx->MODER |= temp;
 	}else{
-		//IT case
+		if(pGPIOHandle->GPIO_cnfg.GPIO_PinMode == GPIO_MODE_IT_FT){
+
+		}else if(pGPIOHandle->GPIO_cnfg.GPIO_PinMode == GPIO_MODE_IT_RT){
+
+		}else if(pGPIOHandle->GPIO_cnfg.GPIO_PinMode <= GPIO_MODE_IT_RFT){
+
+		}
 	}
 
 	temp = 0;
