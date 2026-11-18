@@ -17,14 +17,33 @@
  */
 
 #include <stdint.h>
+#include <stdbool.h>
 #include <stm32f407xx.h>
-
 #if !defined(__SOFT_FP__) && defined(__ARM_FP)
   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
 #endif
 
+void delay(void){
+	for(int i = 0; i < 500000; i++){
+
+	}
+}
+
 int main(void)
 {
-    /* Loop forever */
-	for(;;);
+	GPIO_handle_t handle;
+	handle.pGPIOx = GPIOD;
+	handle.GPIO_cnfg.GPIO_PinNumber = GPIO_PIN_15;
+	handle.GPIO_cnfg.GPIO_PinMode = GPIO_MODE_OUTPUT;
+	handle.GPIO_cnfg.GPIO_PinOPType = GPIO_TYPE_PP;
+	handle.GPIO_cnfg.GPIO_PinPuPd = GPIO_PUPD_NAN;
+	handle.GPIO_cnfg.GPIO_PinSpeed = GPIO_SPEED_HIGH;
+
+	GPIO_PeriClockControl(GPIOD, ENABLE);
+	GPIO_Init(&handle);
+
+	while(true){
+		GPIO_TogglePin(GPIOD, GPIO_PIN_15);
+		delay();
+	}
 }

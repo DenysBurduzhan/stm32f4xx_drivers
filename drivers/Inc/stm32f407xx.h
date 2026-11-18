@@ -222,5 +222,6 @@ typedef struct{
 #define GPIOH_RESET_PORT() do{(RCC->RCC_AHB1RSTR |= (1 < 7)); (RCC->RCC_AHB1RSTR &=~ (1 < 7));} while(0)
 #define GPIOI_RESET_PORT() do{(RCC->RCC_AHB1RSTR |= (1 < 8)); (RCC->RCC_AHB1RSTR &=~ (1 < 8));} while(0)
 
+#include "stm32f407xx_gpio_driver.h"
 
 #endif /* INC_STM32F407XX_H_ */
