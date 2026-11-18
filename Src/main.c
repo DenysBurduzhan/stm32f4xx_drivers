@@ -24,26 +24,42 @@
 #endif
 
 void delay(void){
-	for(int i = 0; i < 500000; i++){
+	for(int i = 0; i < 500000 / 2; i++){
 
 	}
 }
 
 int main(void)
 {
-	GPIO_handle_t handle;
-	handle.pGPIOx = GPIOD;
-	handle.GPIO_cnfg.GPIO_PinNumber = GPIO_PIN_15;
-	handle.GPIO_cnfg.GPIO_PinMode = GPIO_MODE_OUTPUT;
-	handle.GPIO_cnfg.GPIO_PinOPType = GPIO_TYPE_OD;
-	handle.GPIO_cnfg.GPIO_PinPuPd = GPIO_PU;
-	handle.GPIO_cnfg.GPIO_PinSpeed = GPIO_SPEED_HIGH;
+	GPIO_handle_t handleLED;
+	handleLED.pGPIOx = GPIOD;
+	handleLED.GPIO_cnfg.GPIO_PinNumber = GPIO_PIN_15;
+	handleLED.GPIO_cnfg.GPIO_PinMode = GPIO_MODE_OUTPUT;
+	handleLED.GPIO_cnfg.GPIO_PinOPType = GPIO_TYPE_OD;
+	handleLED.GPIO_cnfg.GPIO_PinPuPd = GPIO_PU;
+	handleLED.GPIO_cnfg.GPIO_PinSpeed = GPIO_SPEED_HIGH;
+
+	GPIO_handle_t handleBUTTON;
+	handleBUTTON.pGPIOx = GPIOA;
+	handleBUTTON.GPIO_cnfg.GPIO_PinNumber = GPIO_PIN_0;
+	handleBUTTON.GPIO_cnfg.GPIO_PinMode = GPIO_MODE_INPUT;
+	//handle.GPIO_cnfg.GPIO_PinOPType = GPIO_TYPE_OD;
+	//handleBUTTON.GPIO_cnfg.GPIO_PinPuPd = GPIO_PU;
+	handleBUTTON.GPIO_cnfg.GPIO_PinSpeed = GPIO_SPEED_HIGH;
 
 	GPIO_PeriClockControl(GPIOD, ENABLE);
-	GPIO_Init(&handle);
+	GPIO_Init(&handleLED);
+
+	GPIO_PeriClockControl(GPIOA, ENABLE);
+    GPIO_Init(&handleBUTTON);
 
 	while(true){
-		GPIO_TogglePin(GPIOD, GPIO_PIN_15);
-		delay();
+		uint8_t res = GPIO_ReadFromInputPin(GPIOA, GPIO_PIN_0);
+		if(res==1){
+			GPIO_WriteToOutputPin(GPIOD, GPIO_PIN_15, SET);
+			delay();
+		}else{
+			GPIO_WriteToOutputPin(GPIOD, GPIO_PIN_15, RESET);
+		}
 	}
 }
