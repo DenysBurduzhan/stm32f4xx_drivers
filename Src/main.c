@@ -35,8 +35,8 @@ int main(void)
 	handle.pGPIOx = GPIOD;
 	handle.GPIO_cnfg.GPIO_PinNumber = GPIO_PIN_15;
 	handle.GPIO_cnfg.GPIO_PinMode = GPIO_MODE_OUTPUT;
-	handle.GPIO_cnfg.GPIO_PinOPType = GPIO_TYPE_PP;
-	handle.GPIO_cnfg.GPIO_PinPuPd = GPIO_PUPD_NAN;
+	handle.GPIO_cnfg.GPIO_PinOPType = GPIO_TYPE_OD;
+	handle.GPIO_cnfg.GPIO_PinPuPd = GPIO_PU;
 	handle.GPIO_cnfg.GPIO_PinSpeed = GPIO_SPEED_HIGH;
 
 	GPIO_PeriClockControl(GPIOD, ENABLE);
