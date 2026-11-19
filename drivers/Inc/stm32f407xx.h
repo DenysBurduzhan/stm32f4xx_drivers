@@ -135,6 +135,7 @@ typedef struct{
 	__vol uint32_t SYSCFG_EXTICR2;
 	__vol uint32_t SYSCFG_EXTICR3;
 	__vol uint32_t SYSCFG_EXTICR4;
+	__vol uint32_t RESERVED[2];
 	__vol uint32_t SYSCFG_CMPCR;
 }SYSCFG_RegDef_t;
 //defines peripheral regs for structures
