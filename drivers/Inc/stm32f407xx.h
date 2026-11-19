@@ -54,7 +54,7 @@
 #define USART6_ADDR 0x40011400U
 #define SPI1_ADDR 0x40013000U
 #define SYSCFG_ADDR 0x40013800U
-#define EXTI_ADDR 0x40013C00U
+#define EXTI_BASEADDR 0x40013C00U
 
 
 //Peripheral structures
@@ -119,6 +119,14 @@ typedef struct{
 	__vol uint32_t RCC_PLLI2SCFGR;
 }RCC_RegDef_t;
 
+typedef struct{
+	__vol uint32_t EXTI_IMR;
+	__vol uint32_t EXTI_EMR;
+	__vol uint32_t EXTI_RTSR;
+	__vol uint32_t EXTI_FTSR;
+	__vol uint32_t EXTI_SWIER;
+	__vol uint32_t EXTI_PR;
+}EXTI_RegDef_t;
 //defines peripheral regs for structures
 #define GPIOA ((GPIO_RegDef_t*)GPIOA_ADDR)
 #define GPIOB ((GPIO_RegDef_t*)GPIOB_ADDR)
@@ -133,6 +141,8 @@ typedef struct{
 #define GPIOK ((GPIO_RegDef_t*)GPIOK_ADDR)
 
 #define RCC ((RCC_RegDef_t*)RCC_BASEADDR)
+
+#define EXTI ((EXTI_RegDef_t*)EXTI_BASEADDR)
 
 //GPIO_RegDef_t *gpio_a_cnfg = GPIOA;//example
 //RCC_RegDef_t *rcc_cnfg = RCC;//example
