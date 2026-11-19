@@ -78,12 +78,16 @@ void GPIO_Init(GPIO_handle_t *pGPIOHandle){
 		pGPIOHandle->pGPIOx->MODER |= temp;
 	}else{
 		if(pGPIOHandle->GPIO_cnfg.GPIO_PinMode == GPIO_MODE_IT_FT){
-
+			EXTI->EXTI_FTSR |= (1 << pGPIOHandle->GPIO_cnfg.GPIO_PinNumber);
+			EXTI->EXTI_RTSR &=~ (1 << pGPIOHandle->GPIO_cnfg.GPIO_PinNumber);
 		}else if(pGPIOHandle->GPIO_cnfg.GPIO_PinMode == GPIO_MODE_IT_RT){
-
+			EXTI->EXTI_RTSR |= (1 << pGPIOHandle->GPIO_cnfg.GPIO_PinNumber);
+			EXTI->EXTI_FTSR &=~ (1 << pGPIOHandle->GPIO_cnfg.GPIO_PinNumber);
 		}else if(pGPIOHandle->GPIO_cnfg.GPIO_PinMode <= GPIO_MODE_IT_RFT){
-
+			EXTI->EXTI_RTSR |= (1 << pGPIOHandle->GPIO_cnfg.GPIO_PinNumber);
+			EXTI->EXTI_FTSR |= (1 << pGPIOHandle->GPIO_cnfg.GPIO_PinNumber);
 		}
+		EXTI->EXTI_IMR |= (1 << pGPIOHandle->GPIO_cnfg.GPIO_PinNumber);
 	}
 
 	temp = 0;
