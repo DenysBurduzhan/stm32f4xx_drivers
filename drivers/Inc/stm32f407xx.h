@@ -131,10 +131,7 @@ typedef struct{
 typedef struct{
 	__vol uint32_t SYSCFG_MEMRMP;
 	__vol uint32_t SYSCFG_PMC;
-	__vol uint32_t SYSCFG_EXTICR1;
-	__vol uint32_t SYSCFG_EXTICR2;
-	__vol uint32_t SYSCFG_EXTICR3;
-	__vol uint32_t SYSCFG_EXTICR4;
+	__vol uint32_t SYSCFG_EXTICR[4];
 	__vol uint32_t RESERVED[2];
 	__vol uint32_t SYSCFG_CMPCR;
 }SYSCFG_RegDef_t;
