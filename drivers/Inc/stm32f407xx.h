@@ -127,6 +127,16 @@ typedef struct{
 	__vol uint32_t EXTI_SWIER;
 	__vol uint32_t EXTI_PR;
 }EXTI_RegDef_t;
+
+typedef struct{
+	__vol uint32_t SYSCFG_MEMRMP;
+	__vol uint32_t SYSCFG_PMC;
+	__vol uint32_t SYSCFG_EXTICR1;
+	__vol uint32_t SYSCFG_EXTICR2;
+	__vol uint32_t SYSCFG_EXTICR3;
+	__vol uint32_t SYSCFG_EXTICR4;
+	__vol uint32_t SYSCFG_CMPCR;
+}SYSCFG_RegDef_t;
 //defines peripheral regs for structures
 #define GPIOA ((GPIO_RegDef_t*)GPIOA_ADDR)
 #define GPIOB ((GPIO_RegDef_t*)GPIOB_ADDR)
@@ -143,7 +153,7 @@ typedef struct{
 #define RCC ((RCC_RegDef_t*)RCC_BASEADDR)
 
 #define EXTI ((EXTI_RegDef_t*)EXTI_BASEADDR)
-
+#define SYSCFG ((SYSCFG_RegDef_t*)SYSCFG_ADDR)
 //GPIO_RegDef_t *gpio_a_cnfg = GPIOA;//example
 //RCC_RegDef_t *rcc_cnfg = RCC;//example
 
