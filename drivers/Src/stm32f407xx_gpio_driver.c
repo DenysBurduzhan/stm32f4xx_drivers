@@ -92,6 +92,7 @@ void GPIO_Init(GPIO_handle_t *pGPIOHandle){
 		uint8_t temp1 = pGPIOHandle->GPIO_cnfg.GPIO_PinNumber / 4;
 		uint8_t temp2 = 4*(pGPIOHandle->GPIO_cnfg.GPIO_PinNumber % 4);
 		uint8_t portcode = GPIO_BASE_ADDR_TO_CODE(pGPIOHandle->pGPIOx);
+		SYSCFG->SYSCFG_EXTICR[temp1] &= ~(0xF << temp2);
 		SYSCFG->SYSCFG_EXTICR[temp1] |= (portcode << temp2);
 	}
 
