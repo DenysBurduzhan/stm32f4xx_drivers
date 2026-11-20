@@ -301,7 +301,7 @@ void GPIO_IRQConfig(uint8_t IRQNumber, uint8_t state){
  *
  * @Note      - none
  */
-void GPIO_IRQ_Priority_Cnfg(uint8_t IRQPriority){
+void GPIO_IRQ_Priority_Cnfg(uint8_t IRQNumber, uint8_t IRQPriority){
 
 }
 
