@@ -30,6 +30,9 @@
 //ARM Cortex Mx Processor NVIC Priority (IPR) register Addresses
 #define NVIC_IPR_BASE_ADDR (__vol uint32_t*)0xE000E400
 
+//ARM Cortex Mx Processor amount bits of priority implemented
+#define NO_PRIOR_BITS_IMPL 4
+
 //Base memory addr
 #define FLASH_BASE_ADDR 0x08000000U
 #define SRAM1_BASE_ADDR 0x20000000U

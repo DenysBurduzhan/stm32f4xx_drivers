@@ -302,7 +302,11 @@ void GPIO_IRQConfig(uint8_t IRQNumber, uint8_t state){
  * @Note      - none
  */
 void GPIO_IRQ_Priority_Cnfg(uint8_t IRQNumber, uint8_t IRQPriority){
-
+	uint8_t iprx = IRQNumber / 4;
+	uint8_t sector = IRQNumber % 4;
+	uint8_t shift_to = (8 * sector) + (8 - NO_PRIOR_BITS_IMPL);
+	*(NVIC_IPR_BASE_ADDR + iprx) &= ~(0xFU << shift_to);
+	*(NVIC_IPR_BASE_ADDR + iprx) |= ((uint32_t)IRQPriority << shift_to);
 }
 
 /*
