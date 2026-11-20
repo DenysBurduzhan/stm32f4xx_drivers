@@ -76,7 +76,8 @@ void GPIO_WriteToOutputPort(GPIO_RegDef_t *pGPIOx, uint16_t value);
 void GPIO_TogglePin(GPIO_RegDef_t *pGPIOx, uint8_t PinNumber);
 
 //ISR cnfg and handling
-void GPIO_IRQConfig(uint8_t IRQNumber, uint8_t IRQPriority, uint8_t ENorDI);
+void GPIO_IRQConfig(uint8_t IRQNumber, uint8_t ENorDI);
+void GPIO_IRQ_Priority_Cnfg(uint8_t IRQPriority);
 void GPIO_IRQHandler(uint8_t PinNumber);
 
 #endif /* INC_STM32F407XX_GPIO_DRIVER_H_ */

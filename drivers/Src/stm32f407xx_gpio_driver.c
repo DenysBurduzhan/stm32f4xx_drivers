@@ -269,7 +269,7 @@ void GPIO_TogglePin(GPIO_RegDef_t *pGPIOx, uint8_t PinNumber){
  *
  * @Note      - none
  */
-void GPIO_IRQConfig(uint8_t IRQNumber, uint8_t IRQPriority, uint8_t state){
+void GPIO_IRQConfig(uint8_t IRQNumber, uint8_t state){
 	if(state == ENABLE){
 		if(IRQNumber < 32){
 			*NVIC_ISER0 |= (1 << IRQNumber);
@@ -287,6 +287,22 @@ void GPIO_IRQConfig(uint8_t IRQNumber, uint8_t IRQPriority, uint8_t state){
 			*NVIC_ICER2 |= (1 << IRQNumber % 32);
 		}
 	}
+}
+/*
+ * @fn        - GPIO_PeriClockControl
+ *
+ * @brief     - this function enables or disables peripheral clock for GPIO port
+ *
+ * @param[0]  - base address of the gpio peripheral
+ * @param[1]  - ENABLE or DISEBLE value
+ * @param[2]  -
+ *
+ * @return    - none
+ *
+ * @Note      - none
+ */
+void GPIO_IRQ_Priority_Cnfg(uint8_t IRQPriority){
+
 }
 
 /*

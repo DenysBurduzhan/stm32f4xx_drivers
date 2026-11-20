@@ -27,6 +27,9 @@
 #define NVIC_ICER6 (__vol uint32_t*)0XE000E198
 #define NVIC_ICER7 (__vol uint32_t*)0XE000E19C
 
+//ARM Cortex Mx Processor NVIC Priority (IPR) register Addresses
+#define NVIC_IPR_BASE_ADDR (__vol uint32_t*)0xE000E400
+
 //Base memory addr
 #define FLASH_BASE_ADDR 0x08000000U
 #define SRAM1_BASE_ADDR 0x20000000U
