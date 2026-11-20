@@ -17,6 +17,16 @@
 #define NVIC_ISER6 (__vol uint32_t*)0xE000E118
 #define NVIC_ISER7 (__vol uint32_t*)0xE000E11C
 
+//ARM Cortex Mx Processor NVIC ICERx register Addresses
+#define NVIC_ICER0 (__vol uint32_t*)0XE000E180
+#define NVIC_ICER1 (__vol uint32_t*)0XE000E184
+#define NVIC_ICER2 (__vol uint32_t*)0XE000E188
+#define NVIC_ICER3 (__vol uint32_t*)0XE000E18C
+#define NVIC_ICER4 (__vol uint32_t*)0XE000E190
+#define NVIC_ICER5 (__vol uint32_t*)0XE000E194
+#define NVIC_ICER6 (__vol uint32_t*)0XE000E198
+#define NVIC_ICER7 (__vol uint32_t*)0XE000E19C
+
 //Base memory addr
 #define FLASH_BASE_ADDR 0x08000000U
 #define SRAM1_BASE_ADDR 0x20000000U
