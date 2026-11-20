@@ -7,7 +7,17 @@
 
 #define __vol volatile
 
+//ARM Cortex Mx Processor NVIC ISERx register Addresses
+#define NVIC_ISER0 (__vol uint32_t*)0xE000E100
+#define NVIC_ISER1 (__vol uint32_t*)0xE000E104
+#define NVIC_ISER2 (__vol uint32_t*)0xE000E108
+#define NVIC_ISER3 (__vol uint32_t*)0xE000E10C
+#define NVIC_ISER4 (__vol uint32_t*)0xE000E110
+#define NVIC_ISER5 (__vol uint32_t*)0xE000E114
+#define NVIC_ISER6 (__vol uint32_t*)0xE000E118
+#define NVIC_ISER7 (__vol uint32_t*)0xE000E11C
 
+//Base memory addr
 #define FLASH_BASE_ADDR 0x08000000U
 #define SRAM1_BASE_ADDR 0x20000000U
 #define SRAM SRAM1_BASE_ADDR
@@ -251,6 +261,15 @@ typedef struct{
 								  (x == GPIOG)? 6 : \
 								  (x == GPIOH)? 7 : \
 								  (x == GPIOI)? 8 : 0
+
+// Interrupt request numbers
+#define IRQ_NO_EXTI0 6
+#define IRQ_NO_EXTI1 7
+#define IRQ_NO_EXTI2 8
+#define IRQ_NO_EXTI3 9
+#define IRQ_NO_EXTI4 10
+#define IRQ_NO_EXTI9_5 23
+#define IRQ_NO_EXTI015_10 40
 
 
 #include "stm32f407xx_gpio_driver.h"
