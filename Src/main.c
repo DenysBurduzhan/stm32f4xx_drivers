@@ -42,7 +42,7 @@ int main(void)
 	GPIO_handle_t handleBUTTON;
 	handleBUTTON.pGPIOx = GPIOA;
 	handleBUTTON.GPIO_cnfg.GPIO_PinNumber = GPIO_PIN_0;
-	handleBUTTON.GPIO_cnfg.GPIO_PinMode = GPIO_MODE_INPUT;
+	handleBUTTON.GPIO_cnfg.GPIO_PinMode = GPIO_MODE_IT_RT;
 	//handle.GPIO_cnfg.GPIO_PinOPType = GPIO_TYPE_OD;
 	//handleBUTTON.GPIO_cnfg.GPIO_PinPuPd = GPIO_PU;
 	handleBUTTON.GPIO_cnfg.GPIO_PinSpeed = GPIO_SPEED_HIGH;
@@ -53,13 +53,10 @@ int main(void)
 	GPIO_PeriClockControl(GPIOA, ENABLE);
     GPIO_Init(&handleBUTTON);
 
-	while(true){
-		uint8_t res = GPIO_ReadFromInputPin(GPIOA, GPIO_PIN_0);
-		if(res==1){
-			GPIO_WriteToOutputPin(GPIOD, GPIO_PIN_15, SET);
-			delay();
-		}else{
-			GPIO_WriteToOutputPin(GPIOD, GPIO_PIN_15, RESET);
-		}
-	}
+    GPIO_IRQConfig(IRQ_NO_EXTI0, ENABLE);
+}
+
+void EXTI0_IRQHandler(void){
+	GPIO_IRQHandler(GPIO_PIN_0);
+	GPIO_TogglePin(GPIOD, GPIO_PIN_15);
 }
