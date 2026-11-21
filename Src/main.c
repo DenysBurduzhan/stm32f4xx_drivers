@@ -54,6 +54,7 @@ int main(void)
     GPIO_Init(&handleBUTTON);
 
     GPIO_IRQConfig(IRQ_NO_EXTI0, ENABLE);
+    while(1);
 }
 
 void EXTI0_IRQHandler(void){
