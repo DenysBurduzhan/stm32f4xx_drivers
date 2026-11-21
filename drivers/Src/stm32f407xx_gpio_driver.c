@@ -323,5 +323,8 @@ void GPIO_IRQ_Priority_Cnfg(uint8_t IRQNumber, uint8_t IRQPriority){
  * @Note      - none
  */
 void GPIO_IRQHandler(uint8_t PinNumber){
-	;
+	if(EXTI->EXTI_PR & (1 << PinNumber)){
+		// clear
+		EXTI->EXTI_PR |= (1 << PinNumber);
+	}
 }
