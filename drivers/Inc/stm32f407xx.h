@@ -285,8 +285,15 @@ typedef struct{
 #define GPIOH_RESET_PORT() do{(RCC->RCC_AHB1RSTR |= (1 << 7)); (RCC->RCC_AHB1RSTR &=~ (1 << 7));} while(0)
 #define GPIOI_RESET_PORT() do{(RCC->RCC_AHB1RSTR |= (1 << 8)); (RCC->RCC_AHB1RSTR &=~ (1 << 8));} while(0)
 
-// return code of given GPIO addr
+//reset SPI macros
+#define SPI1_RESET() do{(RCC->RCC_APB2RSTR |= (1 << 12)); (RCC->RCC_APB2RSTR &=~ (1 << 12));} while(0)
+#define SPI2_RESET() do{(RCC->RCC_APB1RSTR |= (1 << 14)); (RCC->RCC_APB1RSTR &=~ (1 << 14));} while(0)
+#define SPI3_RESET() do{(RCC->RCC_APB1RSTR |= (1 << 15)); (RCC->RCC_APB1RSTR &=~ (1 << 15));} while(0)
+#define SPI4_RESET() do{(RCC->RCC_APB2RSTR |= (1 << 13)); (RCC->RCC_APB2RSTR &=~ (1 << 13));} while(0)
+#define SPI5_RESET() do{(RCC->RCC_APB2RSTR |= (1 << 20)); (RCC->RCC_APB2RSTR &=~ (1 << 20));} while(0)
+#define SPI6_RESET() do{(RCC->RCC_APB2RSTR |= (1 << 21)); (RCC->RCC_APB2RSTR &=~ (1 << 21));} while(0)
 
+// return code of given GPIO addr
 #define GPIO_BASE_ADDR_TO_CODE(x) (x == GPIOA)? 0 : \
 		                          (x == GPIOB)? 1 : \
 				                  (x == GPIOC)? 2 : \
