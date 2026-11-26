@@ -162,15 +162,15 @@ void GPIO_DeInit(GPIO_RegDef_t *pGPIOx){
 }
 
 /*
- * @fn        - GPIO_PeriClockControl
+ * @fn        - GPIO_ReadFromInputPin
  *
- * @brief     - this function enables or disables peripheral clock for GPIO port
+ * @brief     - this function reads value from GPIO pin
  *
  * @param[0]  - base address of the gpio peripheral
- * @param[1]  - ENABLE or DISEBLE value
+ * @param[1]  - number of defined pin
  * @param[2]  -
  *
- * @return    - none
+ * @return    - value like 1 or 0 (HIGH or LOW)
  *
  * @Note      - none
  */
@@ -181,15 +181,15 @@ uint8_t GPIO_ReadFromInputPin(GPIO_RegDef_t *pGPIOx, uint8_t PinNumber){
 }
 
 /*
- * @fn        - GPIO_PeriClockControl
+ * @fn        - GPIO_ReadFromInputPort
  *
- * @brief     - this function enables or disables peripheral clock for GPIO port
+ * @brief     - this function reads value from GPIO port
  *
  * @param[0]  - base address of the gpio peripheral
- * @param[1]  - ENABLE or DISEBLE value
+ * @param[1]  -
  * @param[2]  -
  *
- * @return    - none
+ * @return    - result from all port, wich can be more than 1
  *
  * @Note      - none
  */
@@ -205,7 +205,7 @@ uint16_t GPIO_ReadFromInputPort(GPIO_RegDef_t *pGPIOx){
  * @brief     - this function enables or disables peripheral clock for GPIO port
  *
  * @param[0]  - base address of the gpio peripheral
- * @param[1]  - ENABLE or DISEBLE value
+ * @param[1]  -
  * @param[2]  -
  *
  * @return    - none
