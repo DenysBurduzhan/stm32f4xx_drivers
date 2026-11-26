@@ -79,21 +79,27 @@
 #define USART1_ADDR 0x40011000U
 #define USART6_ADDR 0x40011400U
 #define SPI1_ADDR 0x40013000U
+#define SPI4_ADDR 0x40013400U
+#define SPI5_ADDR 0x40015000U
+#define SPI6_ADDR 0x40015400U
 #define SYSCFG_ADDR 0x40013800U
 #define EXTI_BASEADDR 0x40013C00U
 
 
 //Peripheral structures
-//SPI1 peripheral regs
-//#define SPI_CR1 (SPI1_ADDR + 0x00)
-//#define SPI_CR2 (SPI1_ADDR + 0x04)
-//#define SPI_SR (SPI1_ADDR + 0x08)
-//#define SPI_DR (SPI1_ADDR + 0x0C)
-//#define SPI_CRCPR (SPI1_ADDR + 0x10)
-//#define SPI_RXCRCR (SPI1_ADDR + 0x14)
-//#define SPI_TXCRCR (SPI1_ADDR + 0x18)
-//#define SPI_I2SCFGR (SPI1_ADDR + 0x1C)
-//#define SPI_I2SPR (SPI1_ADDR + 0x20)
+
+typedef struct{
+	__vol uint32_t SPI_CR1;
+	__vol uint32_t SPI_CR2;
+	__vol uint32_t SPI_SR;
+	__vol uint32_t SPI_DR;
+	__vol uint32_t SPI_CRCPR;
+	__vol uint32_t SPI_RXCRCR;
+	__vol uint32_t SPI_TXCRCR;
+	__vol uint32_t SPI_I2SCFGR;
+	__vol uint32_t SPI_I2SPR;
+}SPI_RegDef_t;
+
 
 typedef struct{
 	__vol uint32_t MODER;
