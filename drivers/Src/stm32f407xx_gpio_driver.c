@@ -62,13 +62,13 @@ void GPIO_PeriClockControl(GPIO_RegDef_t *pGPIOx, uint8_t state){
  *
  * @brief     - this function enables or disables peripheral clock for GPIO port
  *
- * @param[0]  - base address of the gpio peripheral
- * @param[1]  - ENABLE or DISEBLE value
+ * @param[0]  - Pointer to handler structure with base gpio addres and gpio config structure with gpios settings
+ * @param[1]  -
  * @param[2]  -
  *
  * @return    - none
  *
- * @Note      - none
+ * @Note      - also sets interrupts for gpio
  */
 void GPIO_Init(GPIO_handle_t *pGPIOHandle){
 	uint32_t temp = 0;
