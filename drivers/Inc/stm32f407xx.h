@@ -251,6 +251,9 @@ typedef struct{
 #define SPI1_PCLK_DI() (RCC->RCC_APB2ENR &=~ (1 << 12))
 #define SPI2_PCLK_DI() (RCC->RCC_APB1ENR &=~ (1 << 14))
 #define SPI3_PCLK_DI() (RCC->RCC_APB1ENR &=~ (1 << 15))
+#define SPI4_PCLK_DI() (RCC->RCC_APB2ENR &=~ (1 << 13))
+#define SPI5_PCLK_DI() (RCC->RCC_APB2ENR &=~ (1 << 20))
+#define SPI6_PCLK_DI() (RCC->RCC_APB2ENR &=~ (1 << 21))
 
 //Clock disable macros for USART
 #define USART1_PCLK_DI() (RCC->RCC_APB2ENR &=~ (1 << 4))
