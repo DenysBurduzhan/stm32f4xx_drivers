@@ -20,42 +20,43 @@ typedef struct{
 	SPI_Config_t SPI_cnfg;
 }SPI_Handle_t;
 
-//not completed definitions
-#define TWO_LINES_MODE_SELECT 0
-#define ONE_LINE_MODE_SELECT 1
+//Definitions
+//SPI_DeviceMode
+#define SPI_DEVICE_MODE_MASTER
+#define SPI_DEVICE_MODE_SLAVE
 
-#define TWO_LINES_FULL_DUPLEX 0
-#define TWO_LINES_RX_ONLY 1
+//SPI_BusConfig
+#define SPI_BUS_CONFIG_FD 1
+#define SPI_BUS_CONFIG_HD 2
+#define SPI_BUS_CONFIG_TXONLY 3
+#define SPI_BUS_CONFIG_RXONLY 4
 
-#define ONE_LINE_TX_EN 1
-#define ONE_LINE_RX_EN 0
+//SPI_SclkSpeed
+#define SPI_PCLK_DIV2 0
+#define SPI_PCLK_DIV4 1
+#define SPI_PCLK_DIV8 2
+#define SPI_PCLK_DIV16 3
+#define SPI_PCLK_DIV32 4
+#define SPI_PCLK_DIV64 5
+#define SPI_PCLK_DIV128 6
+#define SPI_PCLK_DIV256 7
 
-#define BITS_FORMAT_16 1
-#define BITS_FORMAT_8 0
+//SPI_data_format
+#define SPI_DFF_8BITS 0
+#define SPI_DFF_16BITS 1
 
-#define SOFTWARE_SLAVE_MANAGMENT_EN ENABLE
-#define SOFTWARE_SLAVE_MANAGMENT_DI DISABLE
+//SPI_CPOL
+#define SPI_CPOL_HIGH 1
+#define SPI_CPOL_LOW 0
 
-#define MSB_FIRST 0
-#define LSB_FIRST 1
+//SPI_CPHA
+#define SPI_CPHA_HIGH 1
+#define SPI_CPHA_LOW 0
 
-#define SPI_PCLK_2 0
-#define SPI_PCLK_4 1
-#define SPI_PCLK_8 2
-#define SPI_PCLK_16 3
-#define SPI_PCLK_32 4
-#define SPI_PCLK_64 5
-#define SPI_PCLK_128 6
-#define SPI_PCLK_256 7
+//SPI_SSM
+#define SPI_SSM_HW 1
+#define SPI_SSM_SW 0
 
-#define MASTER_CNFG 1
-#define SLAVE_CNFG 0
-
-#define CLCK_POL_HIGH SET
-#define CLCK_POL_LOW RESET
-
-#define CLCK_PH_FIRST_EDGE 0
-#define CLCK_PH_SECOND_EDGE 1
 
 //peripheral functions
 
