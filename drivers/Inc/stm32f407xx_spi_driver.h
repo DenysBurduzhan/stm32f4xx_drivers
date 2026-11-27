@@ -22,8 +22,8 @@ typedef struct{
 
 //Definitions
 //SPI_DeviceMode
-#define SPI_DEVICE_MODE_MASTER
-#define SPI_DEVICE_MODE_SLAVE
+#define SPI_DEVICE_MODE_MASTER 1
+#define SPI_DEVICE_MODE_SLAVE 0
 
 //SPI_BusConfig
 #define SPI_BUS_CONFIG_FD 1
