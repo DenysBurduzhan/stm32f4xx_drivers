@@ -62,25 +62,25 @@ void SPI_PeriClockControl(SPI_RegDef_t *pSPIx, uint8_t ENorDI){
  */
 void SPI_Init(SPI_Handle_t *pSPI_handle){
 	uint32_t temp = 0;
-	temp |= (pSPI_handle->SPI_cnfg.SPI_DeviceMode << 2);
+	temp |= (pSPI_handle->SPI_cnfg.SPI_DeviceMode << SPI_CR1_MSTR);
 	if(pSPI_handle->SPI_cnfg.SPI_BusConfig == SPI_BUS_CONFIG_FD){
-		temp &=~ (1 << 15);
+		temp &=~ (1 << SPI_CR1_BIDIMODE);
 	}else if(pSPI_handle->SPI_cnfg.SPI_BusConfig == SPI_BUS_CONFIG_HD){
-		temp |= (1 << 15);
+		temp |= (1 << SPI_CR1_BIDIMODE);
 	}else if(pSPI_handle->SPI_cnfg.SPI_BusConfig == SPI_BUS_CONFIG_RXONLY){
-		temp &=~ (1 << 15);
-		temp |= (1 << 10);
+		temp &=~ (1 << SPI_CR1_BIDIMODE);
+		temp |= (1 << SPI_CR1_RXONLY);
 	}
 
-	temp |= pSPI_handle->SPI_cnfg.SPI_data_format << 11;
+	temp |= pSPI_handle->SPI_cnfg.SPI_data_format << SPI_CR1_DFF;
 
-	temp |= pSPI_handle->SPI_cnfg.SPI_SclkSpeed << 3;
+	temp |= pSPI_handle->SPI_cnfg.SPI_SclkSpeed << SPI_CR1_BR;
 
-	temp |= pSPI_handle->SPI_cnfg.SPI_SSM << 9;
+	temp |= pSPI_handle->SPI_cnfg.SPI_SSM << SPI_CR1_SSM;
 
-	temp |= pSPI_handle->SPI_cnfg.SPI_CPOL << 1;
+	temp |= pSPI_handle->SPI_cnfg.SPI_CPOL << SPI_CR1_CPOL;
 
-	temp |= pSPI_handle->SPI_cnfg.SPI_CPHA << 0;
+	temp |= pSPI_handle->SPI_cnfg.SPI_CPHA << SPI_CR1_CPHA;
 }
 
 
