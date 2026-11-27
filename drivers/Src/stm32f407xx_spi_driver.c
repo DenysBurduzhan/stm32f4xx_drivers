@@ -60,8 +60,39 @@ void SPI_PeriClockControl(SPI_RegDef_t *pSPIx, uint8_t ENorDI){
  *
  * @Note      - none
  */
-void SPI_Init(SPI_Handle_t *pSPI_handle);
-void SPI_DeInit(SPI_RegDef_t *pSPIx);
+void SPI_Init(SPI_Handle_t *pSPI_handle){
+
+}
+
+
+/*
+ * @fn        -
+ *
+ * @brief     -
+ *
+ * @param[0]  -
+ * @param[1]  -
+ * @param[2]  -
+ *
+ * @return    - none
+ *
+ * @Note      - none
+ */
+void SPI_DeInit(SPI_RegDef_t *pSPIx){
+	if(pSPIx == SPI1){
+		SPI1_RESET();
+	}else if(pSPIx == SPI2){
+		SPI2_RESET();
+	}else if(pSPIx == SPI3){
+		SPI3_RESET();
+	}else if(pSPIx == SPI4){
+		SPI4_RESET();
+	}else if(pSPIx == SPI5){
+		SPI5_RESET();
+	}else if(pSPIx == SPI6){
+		SPI6_RESET();
+	}
+}
 
 /*
  * @fn        -
