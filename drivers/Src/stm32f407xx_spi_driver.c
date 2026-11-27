@@ -61,7 +61,26 @@ void SPI_PeriClockControl(SPI_RegDef_t *pSPIx, uint8_t ENorDI){
  * @Note      - none
  */
 void SPI_Init(SPI_Handle_t *pSPI_handle){
+	uint32_t temp = 0;
+	temp |= (pSPI_handle->SPI_cnfg.SPI_DeviceMode << 2);
+	if(pSPI_handle->SPI_cnfg.SPI_BusConfig == SPI_BUS_CONFIG_FD){
+		temp &=~ (1 << 15);
+	}else if(pSPI_handle->SPI_cnfg.SPI_BusConfig == SPI_BUS_CONFIG_HD){
+		temp |= (1 << 15);
+	}else if(pSPI_handle->SPI_cnfg.SPI_BusConfig == SPI_BUS_CONFIG_RXONLY){
+		temp &=~ (1 << 15);
+		temp |= (1 << 10);
+	}
 
+	temp |= pSPI_handle->SPI_cnfg.SPI_data_format << 11;
+
+	temp |= pSPI_handle->SPI_cnfg.SPI_SclkSpeed << 3;
+
+	temp |= pSPI_handle->SPI_cnfg.SPI_SSM << 9;
+
+	temp |= pSPI_handle->SPI_cnfg.SPI_CPOL << 1;
+
+	temp |= pSPI_handle->SPI_cnfg.SPI_CPHA << 0;
 }
 
 
