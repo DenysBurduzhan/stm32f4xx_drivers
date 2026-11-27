@@ -60,10 +60,10 @@ typedef struct{
 //peripheral functions
 
 //Clock setup
-void SPI_PeriClockControl(SPI_RegDef_t *pGPIOx, uint8_t ENorDI);
+void SPI_PeriClockControl(SPI_RegDef_t *pSPIx, uint8_t ENorDI);
 
 //Init and De-Init
-void SPI_Init(SPI_Handle_t *pGPIOHandle);
-void SPI_DeInit(SPI_RegDef_t *pGPIOHandle);
+void SPI_Init(SPI_Handle_t *pSPI_handle);
+void SPI_DeInit(SPI_RegDef_t *pSPI_handle);
 
 #endif /* INC_STM32F407XX_SPI_DRIVER_H_ */
