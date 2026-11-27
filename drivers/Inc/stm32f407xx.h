@@ -273,6 +273,8 @@ typedef struct{
 #define RESET 0
 #define ENABLE SET
 #define DISABLE RESET
+#define FLAG_RESET RESET
+#define FLAG_SET SET
 
 //reset GPIO macros
 #define GPIOA_RESET_PORT() do{(RCC->RCC_AHB1RSTR |= (1 << 0)); (RCC->RCC_AHB1RSTR &=~ (1 << 0));} while(0)

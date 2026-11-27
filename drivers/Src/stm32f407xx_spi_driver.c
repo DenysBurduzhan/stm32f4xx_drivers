@@ -126,7 +126,21 @@ void SPI_DeInit(SPI_RegDef_t *pSPIx){
  *
  * @Note      - none
  */
-void SPI_SendData(SPI_RegDef_t *pSPIx, uint8_t *pTxBuffer, uint32_t len);
+void SPI_SendData(SPI_RegDef_t *pSPIx, uint8_t *pTxBuffer, uint32_t len){
+	while(len > 0){
+		while(SPI_getFlagStatus(pSPIx, SPI_TXE_FLAG) == FLAG_RESET){
+
+		}
+	}
+}
+
+uint8_t SPI_getFlagStatus(SPI_RegDef_t *pSPIx, uint32_t flag){
+	if(pSPIx->SPI_SR & flag){
+		return FLAG_SET;
+	}
+	return FLAG_RESET;
+}
+
 void SPI_ReceiveData(SPI_RegDef_t *pSPIx,uint8_t *pRxBuffer, uint32_t len);
 
 /*

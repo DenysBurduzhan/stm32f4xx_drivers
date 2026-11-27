@@ -57,6 +57,11 @@ typedef struct{
 #define SPI_SSM_EN 1
 #define SPI_SSM_DI 0
 
+// SPI related status flag definitions
+#define SPI_TXE_FLAG (SPI_SR_TXE << 1)
+#define SPI_RXE_FLAG (SPI_SR_RXNE << 0)
+#define SPI_BSY_FLAG (SPI_SR_BSY << 7)
+
 
 //peripheral functions
 
@@ -70,6 +75,9 @@ void SPI_DeInit(SPI_RegDef_t *pSPIx);
 //Data send and receive
 void SPI_SendData(SPI_RegDef_t *pSPIx, uint8_t *pTxBuffer, uint32_t len);
 void SPI_ReceiveData(SPI_RegDef_t *pSPIx,uint8_t *pRxBuffer, uint32_t len);
+
+//get flag status
+uint8_t SPI_getFlagStatus(SPI_RegDef_t *pSPIx, uint32_t flag);
 
 //ISR cnfg and handling
 void SPI_IRQConfig(uint8_t IRQNumber, uint8_t ENorDI);
