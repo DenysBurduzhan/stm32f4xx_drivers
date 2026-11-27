@@ -81,6 +81,8 @@ void SPI_Init(SPI_Handle_t *pSPI_handle){
 	temp |= pSPI_handle->SPI_cnfg.SPI_CPOL << SPI_CR1_CPOL;
 
 	temp |= pSPI_handle->SPI_cnfg.SPI_CPHA << SPI_CR1_CPHA;
+
+	pSPI_handle->pSPIx->SPI_CR1 = temp;
 }
 
 
@@ -129,7 +131,16 @@ void SPI_DeInit(SPI_RegDef_t *pSPIx){
 void SPI_SendData(SPI_RegDef_t *pSPIx, uint8_t *pTxBuffer, uint32_t len){
 	while(len > 0){
 		while(SPI_getFlagStatus(pSPIx, SPI_TXE_FLAG) == FLAG_RESET){
-
+			if(pSPIx->SPI_CR1 & (1 << SPI_CR1_DFF)){
+				pSPIx->SPI_DR |= *((uint16_t*)pTxBuffer);
+				len--;
+				len--;
+				(uint16_t*)pTxBuffer++;
+			}else{
+				pSPIx->SPI_DR |= *pTxBuffer;
+				len--;
+				pTxBuffer++;
+			}
 		}
 	}
 }
