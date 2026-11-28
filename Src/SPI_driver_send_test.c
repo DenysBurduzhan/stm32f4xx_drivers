@@ -6,8 +6,7 @@
 #define SPI2_MOSI_LINE 15
 #define SPI2_SCK_LINE  13
 
-uint8_t mess[] = "Hello World";
-uint8_t buffer[sizeof(mess)];
+char mess[] = "Hello World";
 
 int main(void){
 	GPIO_handle_t gpio_settings;
@@ -27,8 +26,9 @@ int main(void){
 
 	spi2.pSPIx = SPI2;
 	spi2.SPI_cnfg.SPI_DeviceMode = SPI_DEVICE_MODE_MASTER;
-	spi2.SPI_cnfg.SPI_BusConfig = SPI_BUS_CONFIG_HD;
+	spi2.SPI_cnfg.SPI_BusConfig = SPI_BUS_CONFIG_FD;
 	spi2.SPI_cnfg.SPI_data_format = SPI_DFF_8BITS;
+	spi2.SPI_cnfg.SPI_SSM = SPI_SSM_EN;
 
 	GPIO_PeriClockControl(GPIOB, ENABLE);
 	SPI_PeriClockControl(SPI2, ENABLE);
@@ -36,7 +36,7 @@ int main(void){
 	SPI_Init(&spi2);
 
 	while(1){
-		SPI_SendData(SPI2, buffer, sizeof(mess));
+		SPI_SendData(SPI2,(uint8_t*) mess, strlen(mess));
 	}
 }
 
