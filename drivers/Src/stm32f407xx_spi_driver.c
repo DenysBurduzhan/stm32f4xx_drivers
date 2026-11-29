@@ -82,6 +82,7 @@ void SPI_peripheral_control(SPI_RegDef_t *pSPIx, uint8_t ENorDI){
  * @Note      - none
  */
 void SPI_Init(SPI_Handle_t *pSPI_handle){
+	SPI_PeriClockControl(pSPI_handle->pSPIx, ENABLE);
 	SPI_peripheral_control(pSPI_handle->pSPIx, ENABLE);
 	uint32_t temp = 0;
 	temp |= (pSPI_handle->SPI_cnfg.SPI_DeviceMode << SPI_CR1_MSTR);

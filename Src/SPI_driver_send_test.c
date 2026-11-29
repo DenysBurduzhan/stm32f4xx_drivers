@@ -32,8 +32,6 @@ int main(void){
 
 	SPI_Init(&spi2);
 
-	SPI_peripheral_control(SPI2, ENABLE);
-
 	while(1){
 		SPI_SendData(SPI2,(uint8_t*) mess, strlen(mess));
 	}
