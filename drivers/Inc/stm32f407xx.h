@@ -318,7 +318,7 @@ typedef struct{
 #define SPI_CR2_SSOE 2
 #define SPI_CR2_FRF  4
 #define SPI_CR2_ERRIE 5
-#define SPI_CR2_ RXNEIE 6
+#define SPI_CR2_RXNEIE 6
 #define SPI_CR2_TXEIE  7
 
 //SPI_SR

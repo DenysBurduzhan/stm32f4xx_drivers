@@ -78,6 +78,11 @@ void SPI_Init(SPI_Handle_t *pSPI_handle){
 
 	temp |= pSPI_handle->SPI_cnfg.SPI_SSM << SPI_CR1_SSM;
 
+	if(pSPI_handle->SPI_cnfg.SPI_SSM == SPI_SSM_EN)
+	{
+	    temp |= (1U << SPI_CR1_SSI);
+	}
+
 	temp |= pSPI_handle->SPI_cnfg.SPI_CPOL << SPI_CR1_CPOL;
 
 	temp |= pSPI_handle->SPI_cnfg.SPI_CPHA << SPI_CR1_CPHA;
