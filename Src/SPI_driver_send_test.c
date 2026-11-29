@@ -31,7 +31,6 @@ int main(void){
 	spi2.SPI_cnfg.SPI_SSM = SPI_SSM_EN;
 
 	GPIO_PeriClockControl(GPIOB, ENABLE);
-	SPI_PeriClockControl(SPI2, ENABLE);
 
 	SPI_Init(&spi2);
 
