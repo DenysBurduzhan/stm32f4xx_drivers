@@ -71,6 +71,7 @@ void GPIO_PeriClockControl(GPIO_RegDef_t *pGPIOx, uint8_t state){
  * @Note      - also sets interrupts for gpio
  */
 void GPIO_Init(GPIO_handle_t *pGPIOHandle){
+	GPIO_PeriClockControl(pGPIOHandle->pGPIOx, ENABLE);
 	uint32_t temp = 0;
 	if(pGPIOHandle->GPIO_cnfg.GPIO_PinMode <= GPIO_MODE_ANALOG){
 		temp = (pGPIOHandle->GPIO_cnfg.GPIO_PinMode << (2 * pGPIOHandle->GPIO_cnfg.GPIO_PinNumber));

@@ -30,8 +30,6 @@ int main(void){
 	spi2.SPI_cnfg.SPI_data_format = SPI_DFF_8BITS;
 	spi2.SPI_cnfg.SPI_SSM = SPI_SSM_EN;
 
-	GPIO_PeriClockControl(GPIOB, ENABLE);
-
 	SPI_Init(&spi2);
 
 	SPI_peripheral_control(SPI2, ENABLE);
