@@ -60,6 +60,27 @@ void SPI_PeriClockControl(SPI_RegDef_t *pSPIx, uint8_t ENorDI){
  *
  * @Note      - none
  */
+void SPI_peripheral_control(SPI_RegDef_t *pSPIx, uint8_t ENorDI){
+	if(ENorDI == ENABLE){
+		pSPIx->SPI_CR1  |= (1 << SPI_CR1_SPE);
+	}else{
+		pSPIx->SPI_CR1  &=~ (1 << SPI_CR1_SPE);
+	}
+}
+
+/*
+ * @fn        -
+ *
+ * @brief     -
+ *
+ * @param[0]  -
+ * @param[1]  -
+ * @param[2]  -
+ *
+ * @return    - none
+ *
+ * @Note      - none
+ */
 void SPI_Init(SPI_Handle_t *pSPI_handle){
 	uint32_t temp = 0;
 	temp |= (pSPI_handle->SPI_cnfg.SPI_DeviceMode << SPI_CR1_MSTR);
