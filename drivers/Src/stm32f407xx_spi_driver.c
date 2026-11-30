@@ -257,8 +257,8 @@ void SPI_ReceiveData(SPI_RegDef_t *pSPIx,uint8_t *pRxBuffer, uint32_t len){
  * @Note      - none
  */
 uint8_t SPI_SendDataIT(SPI_Handle_t *pSPI_handle, uint8_t *pTxBuffer, uint32_t len){
-	uint8_t state =pSPI_handle->stateTX;
-	if(state != SPI_BUSY_RX){
+	uint8_t state = pSPI_handle->stateTX;
+	if(state != SPI_BUSY_TX){
 		pSPI_handle->pTxBuffer = pTxBuffer;
 		pSPI_handle->lenTX = len;
 		pSPI_handle->stateTX = SPI_BUSY_TX;
@@ -281,7 +281,14 @@ uint8_t SPI_SendDataIT(SPI_Handle_t *pSPI_handle, uint8_t *pTxBuffer, uint32_t l
  * @Note      - none
  */
 uint8_t SPI_ReceiveDataIT(SPI_Handle_t *pSPI_handle, uint8_t *pRxBuffer, uint32_t len){
-
+	uint8_t state = pSPI_handle->stateRX;
+		if(state != SPI_BUSY_RX){
+			pSPI_handle->pRxBuffer = pRxBuffer;
+			pSPI_handle->lenRX = len;
+			pSPI_handle->stateRX = SPI_BUSY_RX;
+			pSPI_handle->pSPIx->SPI_CR2 |= (1U << SPI_CR2_RXDMAEN);
+		}
+		return state;
 }
 /*
  * @fn        -
