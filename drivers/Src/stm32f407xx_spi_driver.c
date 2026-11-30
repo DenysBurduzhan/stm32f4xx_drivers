@@ -230,6 +230,39 @@ void SPI_ReceiveData(SPI_RegDef_t *pSPIx,uint8_t *pRxBuffer, uint32_t len){
  *
  * @Note      - none
  */
+void SPI_SendDataIT(SPI_Handle_t *pSPI_handle, uint8_t *pTxBuffer, uint32_t len){
+
+}
+
+/*
+ * @fn        -
+ *
+ * @brief     -
+ *
+ * @param[0]  -
+ * @param[1]  -
+ * @param[2]  -
+ *
+ * @return    - none
+ *
+ * @Note      - none
+ */
+void SPI_ReceiveDataIT(SPI_Handle_t *pSPI_handle, uint8_t *pRxBuffer, uint32_t len){
+
+}
+/*
+ * @fn        -
+ *
+ * @brief     -
+ *
+ * @param[0]  -
+ * @param[1]  -
+ * @param[2]  -
+ *
+ * @return    - none
+ *
+ * @Note      - none
+ */
 void SPI_IRQConfig(uint8_t IRQNumber, uint8_t ENorDI){
 	uint8_t remain = IRQNumber % 32;
 	if(ENorDI == ENABLE){
