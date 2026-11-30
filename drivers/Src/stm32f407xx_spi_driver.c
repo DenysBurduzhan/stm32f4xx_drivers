@@ -235,10 +235,12 @@ void SPI_IRQConfig(uint8_t IRQNumber, uint8_t ENorDI){
 	if(ENorDI == ENABLE){
 		*NVIC_ISER1 |= (1 << remain);
 	}else{
-		*NVIC_ISER1 &=~ (1 << remain);
+		*NVIC_ICER1 &=~ (1 << remain);
 	}
 }
-void SPI_IRQ_Priority_Cnfg(uint8_t IRQNumber, uint8_t IRQPriority);
+void SPI_IRQ_Priority_Cnfg(uint8_t IRQNumber, uint8_t IRQPriority){
+
+}
 void SPI_IRQHandler(SPI_Handle_t *pSPI_handle);
 
 
