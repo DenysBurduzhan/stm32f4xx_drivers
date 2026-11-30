@@ -230,7 +230,14 @@ void SPI_ReceiveData(SPI_RegDef_t *pSPIx,uint8_t *pRxBuffer, uint32_t len){
  *
  * @Note      - none
  */
-void SPI_IRQConfig(uint8_t IRQNumber, uint8_t ENorDI);
+void SPI_IRQConfig(uint8_t IRQNumber, uint8_t ENorDI){
+	uint8_t remain = IRQNumber % 32;
+	if(ENorDI == ENABLE){
+		*NVIC_ISER1 |= (1 << remain);
+	}else{
+		*NVIC_ISER1 &=~ (1 << remain);
+	}
+}
 void SPI_IRQ_Priority_Cnfg(uint8_t IRQNumber, uint8_t IRQPriority);
 void SPI_IRQHandler(SPI_Handle_t *pSPI_handle);
 
