@@ -343,7 +343,7 @@ typedef struct{
 								  (x == GPIOH)? 7 : \
 								  (x == GPIOI)? 8 : 0
 
-// Interrupt request numbers
+// Interrupt request numbers for GPIO
 #define IRQ_NO_EXTI0 6
 #define IRQ_NO_EXTI1 7
 #define IRQ_NO_EXTI2 8
@@ -351,6 +351,11 @@ typedef struct{
 #define IRQ_NO_EXTI4 10
 #define IRQ_NO_EXTI9_5 23
 #define IRQ_NO_EXTI015_10 40
+
+// Interrupt request numbers for SPI
+#define IRQ_NO_SPI1 35
+#define IRQ_NO_SPI2 36
+#define IRQ_NO_SPI3 51
 
 
 #include "stm32f407xx_gpio_driver.h"
