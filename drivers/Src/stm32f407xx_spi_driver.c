@@ -113,6 +113,26 @@ void SPI_Init(SPI_Handle_t *pSPI_handle){
 	pSPI_handle->pSPIx->SPI_CR1 = temp;
 }
 
+/*
+ * @fn        -
+ *
+ * @brief     -
+ *
+ * @param[0]  -
+ * @param[1]  -
+ * @param[2]  -
+ *
+ * @return    - none
+ *
+ * @Note      - none
+ */
+void SPI_SSOEConfig(SPI_RegDef_t *pSPIx, uint8_t ENorDI){
+	if(ENorDI == ENABLE){
+		pSPIx->SPI_CR2 |= (1U << SPI_CR2_SSOE);
+	}else{
+		pSPIx->SPI_CR2 &=~ (1U << SPI_CR2_SSOE);
+	}
+}
 
 /*
  * @fn        -

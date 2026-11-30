@@ -82,6 +82,9 @@ void SPI_ReceiveData(SPI_RegDef_t *pSPIx,uint8_t *pRxBuffer, uint32_t len);
 //get flag status
 uint8_t SPI_getFlagStatus(SPI_RegDef_t *pSPIx, uint32_t flag);
 
+//Slave select output enable config
+void SPI_SSOEConfig(SPI_RegDef_t *pSPIx, uint8_t ENorDI);
+
 //ISR cnfg and handling
 void SPI_IRQConfig(uint8_t IRQNumber, uint8_t ENorDI);
 void SPI_IRQ_Priority_Cnfg(uint8_t IRQNumber, uint8_t IRQPriority);
