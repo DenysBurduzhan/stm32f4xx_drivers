@@ -193,6 +193,19 @@ void SPI_SendData(SPI_RegDef_t *pSPIx, uint8_t *pTxBuffer, uint32_t len){
 	}
 }
 
+/*
+ * @fn        -
+ *
+ * @brief     -
+ *
+ * @param[0]  -
+ * @param[1]  -
+ * @param[2]  -
+ *
+ * @return    - none
+ *
+ * @Note      - none
+ */
 uint8_t SPI_getFlagStatus(SPI_RegDef_t *pSPIx, uint32_t flag){
 	if(pSPIx->SPI_SR & flag){
 		return FLAG_SET;
@@ -200,6 +213,19 @@ uint8_t SPI_getFlagStatus(SPI_RegDef_t *pSPIx, uint32_t flag){
 	return FLAG_RESET;
 }
 
+/*
+ * @fn        -
+ *
+ * @brief     -
+ *
+ * @param[0]  -
+ * @param[1]  -
+ * @param[2]  -
+ *
+ * @return    - none
+ *
+ * @Note      - none
+ */
 void SPI_ReceiveData(SPI_RegDef_t *pSPIx,uint8_t *pRxBuffer, uint32_t len){
 	while(len > 0){
 		while(SPI_getFlagStatus(pSPIx, SPI_RXE_FLAG)){
@@ -230,8 +256,15 @@ void SPI_ReceiveData(SPI_RegDef_t *pSPIx,uint8_t *pRxBuffer, uint32_t len){
  *
  * @Note      - none
  */
-void SPI_SendDataIT(SPI_Handle_t *pSPI_handle, uint8_t *pTxBuffer, uint32_t len){
-
+uint8_t SPI_SendDataIT(SPI_Handle_t *pSPI_handle, uint8_t *pTxBuffer, uint32_t len){
+	uint8_t state =pSPI_handle->stateTX;
+	if(state != SPI_BUSY_RX){
+		pSPI_handle->pTxBuffer = pTxBuffer;
+		pSPI_handle->lenTX = len;
+		pSPI_handle->stateTX = SPI_BUSY_TX;
+		pSPI_handle->pSPIx->SPI_CR2 |= (1U << SPI_CR2_TXEIE);
+	}
+	return state;
 }
 
 /*
@@ -247,7 +280,7 @@ void SPI_SendDataIT(SPI_Handle_t *pSPI_handle, uint8_t *pTxBuffer, uint32_t len)
  *
  * @Note      - none
  */
-void SPI_ReceiveDataIT(SPI_Handle_t *pSPI_handle, uint8_t *pRxBuffer, uint32_t len){
+uint8_t SPI_ReceiveDataIT(SPI_Handle_t *pSPI_handle, uint8_t *pRxBuffer, uint32_t len){
 
 }
 /*
