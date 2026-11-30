@@ -239,7 +239,11 @@ void SPI_IRQConfig(uint8_t IRQNumber, uint8_t ENorDI){
 	}
 }
 void SPI_IRQ_Priority_Cnfg(uint8_t IRQNumber, uint8_t IRQPriority){
-
+	uint8_t iprx = IRQNumber / 4;//8
+	uint8_t sector = IRQNumber % 4;//3
+	uint8_t shift_to = (8 * sector) + (8 - NO_PRIOR_BITS_IMPL);
+	*(NVIC_IPR_BASE_ADDR + iprx) &= ~(0xFU << shift_to);
+    *(NVIC_IPR_BASE_ADDR + iprx) |= ((uint32_t)IRQPriority << shift_to);
 }
 void SPI_IRQHandler(SPI_Handle_t *pSPI_handle);
 
