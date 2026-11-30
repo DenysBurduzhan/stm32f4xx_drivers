@@ -18,6 +18,12 @@ typedef struct{
 typedef struct{
 	SPI_RegDef_t *pSPIx;
 	SPI_Config_t SPI_cnfg;
+	uint8_t *pTxBuffer;
+	uint8_t *pRxBuffer;
+	uint32_t lenTX;
+	uint32_t lenRX;
+	uint8_t stateTX;
+	uint8_t stateRX;
 }SPI_Handle_t;
 
 //Definitions
