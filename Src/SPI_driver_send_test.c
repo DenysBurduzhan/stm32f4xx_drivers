@@ -32,8 +32,8 @@ int main(void){
 
 	SPI_Init(&spi2);
 
-	while(1){
-		SPI_SendData(SPI2,(uint8_t*) mess, strlen(mess));
-	}
+	SPI_SendData(SPI2,(uint8_t*) mess, strlen(mess));
+	while(1);
+	SPI_PeriClockControl(SPI2, DISABLE);
 }
 
