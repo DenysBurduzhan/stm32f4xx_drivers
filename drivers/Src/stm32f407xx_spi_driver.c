@@ -200,7 +200,22 @@ uint8_t SPI_getFlagStatus(SPI_RegDef_t *pSPIx, uint32_t flag){
 	return FLAG_RESET;
 }
 
-void SPI_ReceiveData(SPI_RegDef_t *pSPIx,uint8_t *pRxBuffer, uint32_t len);
+void SPI_ReceiveData(SPI_RegDef_t *pSPIx,uint8_t *pRxBuffer, uint32_t len){
+	while(len > 0){
+		while(SPI_getFlagStatus(pSPIx, SPI_RXE_FLAG)){
+			if(pSPIx->SPI_SR & (1 << SPI_CR1_DFF)){
+				*((uint16_t*)pRxBuffer) = pSPIx->SPI_DR;
+				len--;
+				len--;
+				(uint16_t*)pRxBuffer++;
+			}else{
+				*pRxBuffer = pSPIx->SPI_DR;
+				len--;
+				pRxBuffer++;
+			}
+		}
+	}
+}
 
 /*
  * @fn        -
