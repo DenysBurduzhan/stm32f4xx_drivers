@@ -68,6 +68,11 @@ typedef struct{
 #define SPI_RXE_FLAG (SPI_SR_RXNE << 0)
 #define SPI_BSY_FLAG (SPI_SR_BSY << 7)
 
+//Possible SPI application states
+#define SPI_READY 0
+#define SPI_BUSY_TX 1
+#define SPI_BUSY_RX 2
+
 
 //peripheral functions
 
