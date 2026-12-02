@@ -390,7 +390,59 @@ void SPI_IRQHandler(SPI_Handle_t *pSPI_handle){
  *
  * @Note      - none
  */
-static void spi_txe_interrupt_handle(SPI_Handle_t *pSPI_handle);
-static void spi_rxe_interrupt_handle(SPI_Handle_t *pSPI_handle);
+static void spi_txe_interrupt_handle(SPI_Handle_t *pSPI_handle){
+	if(pSPI_handle->pSPIx->SPI_CR1 & (1 << SPI_CR1_DFF)){
+		pSPI_handle->pSPIx->SPI_DR |= *((uint16_t*)pSPI_handle->pTxBuffer);
+		pSPI_handle->lenTX--;
+		pSPI_handle->lenTX--;
+		(uint16_t*)pSPI_handle->pTxBuffer++;
+	}else{
+		pSPI_handle->pSPIx->SPI_DR |= *pSPI_handle->pTxBuffer;
+		pSPI_handle->lenTX--;
+		pSPI_handle->pTxBuffer++;
+	}
+
+	if(!pSPI_handle->lenTX){
+		pSPI_handle->pSPIx->SPI_CR2 &=~ (1 << SPI_CR2_TXEIE);
+		pSPI_handle->pTxBuffer = NULL;
+		pSPI_handle->lenTX = 0;
+		pSPI_handle->stateTX = SPI_READY;
+		SPI_ApplicationEvent_CallBack(pSPI_handle, SPI_TX_EVENT_CMPLT);
+	}
+}
+
+/*
+ * @fn        -
+ *
+ * @brief     -
+ *
+ * @param[0]  -
+ * @param[1]  -
+ * @param[2]  -
+ *
+ * @return    - none
+ *
+ * @Note      - none
+ */
+static void spi_rxe_interrupt_handle(SPI_Handle_t *pSPI_handle){
+	if(pSPI_handle->pSPIx->SPI_CR1 & (1 << SPI_CR1_DFF)){
+		pSPI_handle->pSPIx->SPI_DR |= *((uint16_t*)pSPI_handle->pRxBuffer);
+		pSPI_handle->lenRX--;
+		pSPI_handle->lenRX--;
+		(uint16_t*)pSPI_handle->pRxBuffer++;
+	}else{
+		pSPI_handle->pSPIx->SPI_DR |= *pSPI_handle->pRxBuffer;
+		pSPI_handle->lenRX--;
+		pSPI_handle->pRxBuffer++;
+	}
+
+	if(!pSPI_handle->lenRX){
+		pSPI_handle->pSPIx->SPI_CR2 &=~ (1 << SPI_CR2_RXNEIE);
+		pSPI_handle->pRxBuffer = NULL;
+		pSPI_handle->lenRX = 0;
+		pSPI_handle->stateRX = SPI_READY;
+		SPI_ApplicationEvent_CallBack(pSPI_handle, SPI_RX_EVENT_CMPLT);
+	}
+}
 static void spi_ovr_interrupt_handle(SPI_Handle_t *pSPI_handle);
 
