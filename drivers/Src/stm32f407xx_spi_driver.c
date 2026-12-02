@@ -2,6 +2,11 @@
 #include <stdint.h>
 
 
+static void spi_txe_interrupt_handle(SPI_Handle_t *pSPI_handle);
+static void spi_rxe_interrupt_handle(SPI_Handle_t *pSPI_handle);
+static void spi_ovr_interrupt_handle(SPI_Handle_t *pSPI_handle);
+
+
 /*
  * @fn        -
  *
@@ -290,6 +295,7 @@ uint8_t SPI_ReceiveDataIT(SPI_Handle_t *pSPI_handle, uint8_t *pRxBuffer, uint32_
 		}
 		return state;
 }
+
 /*
  * @fn        -
  *
@@ -311,6 +317,20 @@ void SPI_IRQConfig(uint8_t IRQNumber, uint8_t ENorDI){
 		*NVIC_ICER1 &=~ (1 << remain);
 	}
 }
+
+/*
+ * @fn        -
+ *
+ * @brief     -
+ *
+ * @param[0]  -
+ * @param[1]  -
+ * @param[2]  -
+ *
+ * @return    - none
+ *
+ * @Note      - none
+ */
 void SPI_IRQ_Priority_Cnfg(uint8_t IRQNumber, uint8_t IRQPriority){
 	uint8_t iprx = IRQNumber / 4;//8
 	uint8_t sector = IRQNumber % 4;//3
@@ -318,7 +338,59 @@ void SPI_IRQ_Priority_Cnfg(uint8_t IRQNumber, uint8_t IRQPriority){
 	*(NVIC_IPR_BASE_ADDR + iprx) &= ~(0xFU << shift_to);
     *(NVIC_IPR_BASE_ADDR + iprx) |= ((uint32_t)IRQPriority << shift_to);
 }
-void SPI_IRQHandler(SPI_Handle_t *pSPI_handle);
 
+/*
+ * @fn        -
+ *
+ * @brief     -
+ *
+ * @param[0]  -
+ * @param[1]  -
+ * @param[2]  -
+ *
+ * @return    - none
+ *
+ * @Note      - none
+ */
+void SPI_IRQHandler(SPI_Handle_t *pSPI_handle){
+	uint8_t temp1, temp2;
+	temp1 = pSPI_handle->pSPIx->SPI_CR2 & (1 << SPI_CR2_TXEIE);
+	temp2 = pSPI_handle->pSPIx->SPI_SR & (1 << SPI_SR_TXE);
 
+	if(temp1 && temp2){
+		spi_txe_interrupt_handle(pSPI_handle);
+	}
+
+	temp1 = pSPI_handle->pSPIx->SPI_CR2 & (1 << SPI_CR2_RXNEIE);
+	temp2 = pSPI_handle->pSPIx->SPI_SR & (1 << SPI_SR_RXNE);
+
+	if(temp1 && temp2){
+		spi_rxe_interrupt_handle(pSPI_handle);
+	}
+
+	temp1 = pSPI_handle->pSPIx->SPI_CR2 & (1 << SPI_CR2_ERRIE);
+	temp2 = pSPI_handle->pSPIx->SPI_SR & (1 << SPI_SR_OVR);
+
+	if(temp1 && temp2){
+		spi_ovr_interrupt_handle(pSPI_handle);
+	}
+}
+
+// helper methods impl
+/*
+ * @fn        -
+ *
+ * @brief     -
+ *
+ * @param[0]  -
+ * @param[1]  -
+ * @param[2]  -
+ *
+ * @return    - none
+ *
+ * @Note      - none
+ */
+static void spi_txe_interrupt_handle(SPI_Handle_t *pSPI_handle);
+static void spi_rxe_interrupt_handle(SPI_Handle_t *pSPI_handle);
+static void spi_ovr_interrupt_handle(SPI_Handle_t *pSPI_handle);
 
