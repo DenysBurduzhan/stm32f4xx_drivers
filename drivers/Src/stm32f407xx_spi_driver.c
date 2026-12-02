@@ -426,14 +426,13 @@ static void spi_txe_interrupt_handle(SPI_Handle_t *pSPI_handle){
  */
 static void spi_rxe_interrupt_handle(SPI_Handle_t *pSPI_handle){
 	if(pSPI_handle->pSPIx->SPI_CR1 & (1 << SPI_CR1_DFF)){
-		pSPI_handle->pSPIx->SPI_DR |= *((uint16_t*)pSPI_handle->pRxBuffer);
-		pSPI_handle->lenRX--;
-		pSPI_handle->lenRX--;
-		(uint16_t*)pSPI_handle->pRxBuffer++;
+		*((uint16_t*)pSPI_handle->pRxBuffer) = (uint16_t)pSPI_handle->pSPIx->SPI_DR;
+		pSPI_handle->lenRX-=2;
+		pSPI_handle->pRxBuffer-=2;
 	}else{
-		pSPI_handle->pSPIx->SPI_DR |= *pSPI_handle->pRxBuffer;
+		*(pSPI_handle->pRxBuffer) = (uint8_t) pSPI_handle->pSPIx->SPI_DR;
 		pSPI_handle->lenRX--;
-		pSPI_handle->pRxBuffer++;
+		pSPI_handle->pRxBuffer--;
 	}
 
 	if(!pSPI_handle->lenRX){
