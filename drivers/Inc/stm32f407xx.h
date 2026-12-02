@@ -7,6 +7,7 @@
 #include <stddef.h>
 
 #define __vol volatile
+#define __weak __attribute__((weak))
 
 //ARM Cortex Mx Processor NVIC ISERx register Addresses
 #define NVIC_ISER0 (__vol uint32_t*)0xE000E100

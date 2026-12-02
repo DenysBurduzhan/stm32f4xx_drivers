@@ -87,6 +87,9 @@ void SPI_PeriClockControl(SPI_RegDef_t *pSPIx, uint8_t ENorDI);
 
 //SPI peripheral control
 void SPI_peripheral_control(SPI_RegDef_t *pSPIx, uint8_t ENorDI);
+void SPI_Clear_OVRFlag(SPI_RegDef_t *pSPIx);
+void SPI_Close_Transmission(SPI_Handle_t *pSPI_handle);
+void SPI_Close_Reception(SPI_Handle_t *pSPI_handle);
 
 //Init and De-Init
 void SPI_Init(SPI_Handle_t *pSPI_handle);
@@ -110,4 +113,7 @@ void SPI_SSOEConfig(SPI_RegDef_t *pSPIx, uint8_t ENorDI);
 void SPI_IRQConfig(uint8_t IRQNumber, uint8_t ENorDI);
 void SPI_IRQ_Priority_Cnfg(uint8_t IRQNumber, uint8_t IRQPriority);
 void SPI_IRQHandler(SPI_Handle_t *pSPI_handle);
+
+//Application callback
+void SPI_ApplicationEvent_CallBack(SPI_Handle_t *pSPI_handle, uint8_t event);
 #endif /* INC_STM32F407XX_SPI_DRIVER_H_ */

@@ -403,10 +403,7 @@ static void spi_txe_interrupt_handle(SPI_Handle_t *pSPI_handle){
 	}
 
 	if(!pSPI_handle->lenTX){
-		pSPI_handle->pSPIx->SPI_CR2 &=~ (1 << SPI_CR2_TXEIE);
-		pSPI_handle->pTxBuffer = NULL;
-		pSPI_handle->lenTX = 0;
-		pSPI_handle->stateTX = SPI_READY;
+		SPI_Close_Transmission(pSPI_handle);
 		SPI_ApplicationEvent_CallBack(pSPI_handle, SPI_TX_EVENT_CMPLT);
 	}
 }
@@ -436,12 +433,105 @@ static void spi_rxe_interrupt_handle(SPI_Handle_t *pSPI_handle){
 	}
 
 	if(!pSPI_handle->lenRX){
-		pSPI_handle->pSPIx->SPI_CR2 &=~ (1 << SPI_CR2_RXNEIE);
-		pSPI_handle->pRxBuffer = NULL;
-		pSPI_handle->lenRX = 0;
-		pSPI_handle->stateRX = SPI_READY;
+		SPI_Close_Reception(pSPI_handle);
 		SPI_ApplicationEvent_CallBack(pSPI_handle, SPI_RX_EVENT_CMPLT);
 	}
 }
-static void spi_ovr_interrupt_handle(SPI_Handle_t *pSPI_handle);
 
+/*
+ * @fn        -
+ *
+ * @brief     -
+ *
+ * @param[0]  -
+ * @param[1]  -
+ * @param[2]  -
+ *
+ * @return    - none
+ *
+ * @Note      - none
+ */
+static void spi_ovr_interrupt_handle(SPI_Handle_t *pSPI_handle){
+
+	if(pSPI_handle->stateTX != SPI_BUSY_TX){
+		SPI_Clear_OVRFlag(pSPI_handle->pSPIx);
+	}
+	SPI_ApplicationEvent_CallBack(pSPI_handle, SPI_OVR_EVENT_ERR);
+}
+
+/*
+ * @fn        -
+ *
+ * @brief     -
+ *
+ * @param[0]  -
+ * @param[1]  -
+ * @param[2]  -
+ *
+ * @return    - none
+ *
+ * @Note      - none
+ */
+void SPI_Clear_OVRFlag(SPI_RegDef_t *pSPIx){
+	uint8_t temp;
+	temp = pSPIx->SPI_DR;
+	temp = pSPIx->SPI_SR;
+	(void)temp;
+}
+
+/*
+ * @fn        -
+ *
+ * @brief     -
+ *
+ * @param[0]  -
+ * @param[1]  -
+ * @param[2]  -
+ *
+ * @return    - none
+ *
+ * @Note      - none
+ */
+void SPI_Close_Transmission(SPI_Handle_t *pSPI_handle){
+	pSPI_handle->pSPIx->SPI_CR2 &=~ (1 << SPI_CR2_TXEIE);
+	pSPI_handle->pTxBuffer = NULL;
+	pSPI_handle->lenTX = 0;
+	pSPI_handle->stateTX = SPI_READY;
+}
+
+/*
+ * @fn        -
+ *
+ * @brief     -
+ *
+ * @param[0]  -
+ * @param[1]  -
+ * @param[2]  -
+ *
+ * @return    - none
+ *
+ * @Note      - none
+ */
+void SPI_Close_Reception(SPI_Handle_t *pSPI_handle){
+	pSPI_handle->pSPIx->SPI_CR2 &=~ (1 << SPI_CR2_TXEIE);
+	pSPI_handle->pTxBuffer = NULL;
+	pSPI_handle->lenTX = 0;
+	pSPI_handle->stateTX = SPI_READY;
+}
+
+/*
+ * @fn        -
+ *
+ * @brief     -
+ *
+ * @param[0]  -
+ * @param[1]  -
+ * @param[2]  -
+ *
+ * @return    - none
+ *
+ * @Note      - none
+ */
+__weak void SPI_ApplicationEvent_CallBack(SPI_Handle_t *pSPI_handle, uint8_t event){
+	//weak impl. Can be override.
+}
