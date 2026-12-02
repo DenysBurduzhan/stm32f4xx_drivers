@@ -73,6 +73,12 @@ typedef struct{
 #define SPI_BUSY_TX 1
 #define SPI_BUSY_RX 2
 
+//Possible SPI application events
+#define SPI_TX_EVENT_CMPLT 1
+#define SPI_RX_EVENT_CMPLT 2
+#define SPI_OVR_EVENT_ERR 3
+#define SPI_SRC_EVENT_ERR 4
+
 
 //peripheral functions
 
