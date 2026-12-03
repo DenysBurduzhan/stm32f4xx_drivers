@@ -307,7 +307,7 @@ uint8_t SPI_ReceiveDataIT(SPI_Handle_t *pSPI_handle, uint8_t *pRxBuffer, uint32_
 			pSPI_handle->pRxBuffer = pRxBuffer;
 			pSPI_handle->lenRX = len;
 			pSPI_handle->stateRX = SPI_BUSY_RX;
-			pSPI_handle->pSPIx->SPI_CR2 |= (1U << SPI_CR2_RXDMAEN);
+			pSPI_handle->pSPIx->SPI_CR2 |= (1U << SPI_CR2_RXNEIE);
 		}
 		return state;
 }
