@@ -95,6 +95,8 @@ void SPI_Close_Reception(SPI_Handle_t *pSPI_handle);
 void SPI_Init(SPI_Handle_t *pSPI_handle);
 void SPI_DeInit(SPI_RegDef_t *pSPIx);
 
+//SSM level selector
+void SPI_SSIConfig(SPI_RegDef_t *pSPIx, uint8_t ENorDI);
 //Data send and receive
 void SPI_SendData(SPI_RegDef_t *pSPIx, uint8_t *pTxBuffer, uint32_t len);
 void SPI_ReceiveData(SPI_RegDef_t *pSPIx,uint8_t *pRxBuffer, uint32_t len);

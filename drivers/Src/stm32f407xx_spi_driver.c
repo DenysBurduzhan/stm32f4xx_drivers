@@ -106,16 +106,32 @@ void SPI_Init(SPI_Handle_t *pSPI_handle){
 
 	temp |= pSPI_handle->SPI_cnfg.SPI_SSM << SPI_CR1_SSM;
 
-	if(pSPI_handle->SPI_cnfg.SPI_SSM == SPI_SSM_EN)
-	{
-	    temp |= (1U << SPI_CR1_SSI);
-	}
-
 	temp |= pSPI_handle->SPI_cnfg.SPI_CPOL << SPI_CR1_CPOL;
 
 	temp |= pSPI_handle->SPI_cnfg.SPI_CPHA << SPI_CR1_CPHA;
 
 	pSPI_handle->pSPIx->SPI_CR1 = temp;
+}
+
+/*
+ * @fn        -
+ *
+ * @brief     -
+ *
+ * @param[0]  -
+ * @param[1]  -
+ * @param[2]  -
+ *
+ * @return    - none
+ *
+ * @Note      - none
+ */
+void SPI_SSIConfig(SPI_RegDef_t *pSPIx, uint8_t ENorDI){
+	if(ENorDI == ENABLE){
+		pSPIx->SPI_CR1 |= (1U << SPI_CR1_SSI);
+	}else{
+		pSPIx->SPI_CR1 &=~ (1U << SPI_CR1_SSI);
+	}
 }
 
 /*
