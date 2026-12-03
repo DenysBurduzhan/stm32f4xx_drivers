@@ -64,9 +64,9 @@ typedef struct{
 #define SPI_SSM_DI 0
 
 // SPI related status flag definitions
-#define SPI_TXE_FLAG (SPI_SR_TXE << 1)
-#define SPI_RXE_FLAG (SPI_SR_RXNE << 0)
-#define SPI_BSY_FLAG (SPI_SR_BSY << 7)
+#define SPI_TXE_FLAG (1 << SPI_SR_TXE)
+#define SPI_RXE_FLAG (1 << SPI_SR_RXNE)
+#define SPI_BSY_FLAG (1 << SPI_SR_BSY)
 
 //Possible SPI application states
 #define SPI_READY 0
