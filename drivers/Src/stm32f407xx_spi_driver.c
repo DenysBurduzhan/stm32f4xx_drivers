@@ -441,11 +441,11 @@ static void spi_rxe_interrupt_handle(SPI_Handle_t *pSPI_handle){
 	if(pSPI_handle->pSPIx->SPI_CR1 & (1 << SPI_CR1_DFF)){
 		*((uint16_t*)pSPI_handle->pRxBuffer) = (uint16_t)pSPI_handle->pSPIx->SPI_DR;
 		pSPI_handle->lenRX-=2;
-		pSPI_handle->pRxBuffer-=2;
+		pSPI_handle->pRxBuffer+=2;
 	}else{
 		*(pSPI_handle->pRxBuffer) = (uint8_t) pSPI_handle->pSPIx->SPI_DR;
 		pSPI_handle->lenRX--;
-		pSPI_handle->pRxBuffer--;
+		pSPI_handle->pRxBuffer++;
 	}
 
 	if(!pSPI_handle->lenRX){
@@ -529,10 +529,10 @@ void SPI_Close_Transmission(SPI_Handle_t *pSPI_handle){
  * @Note      - none
  */
 void SPI_Close_Reception(SPI_Handle_t *pSPI_handle){
-	pSPI_handle->pSPIx->SPI_CR2 &=~ (1 << SPI_CR2_TXEIE);
-	pSPI_handle->pTxBuffer = NULL;
-	pSPI_handle->lenTX = 0;
-	pSPI_handle->stateTX = SPI_READY;
+	pSPI_handle->pSPIx->SPI_CR2 &=~ (1 << SPI_CR2_RXNEIE);
+	pSPI_handle->pRxBuffer = NULL;
+	pSPI_handle->lenRX = 0;
+	pSPI_handle->stateRX = SPI_READY;
 }
 
 /*
