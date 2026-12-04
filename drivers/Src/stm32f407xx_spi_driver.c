@@ -87,8 +87,7 @@ void SPI_peripheral_control(SPI_RegDef_t *pSPIx, uint8_t ENorDI){
  * @Note      - none
  */
 void SPI_Init(SPI_Handle_t *pSPI_handle){
-	SPI_PeriClockControl(pSPI_handle->pSPIx, ENABLE);
-	SPI_peripheral_control(pSPI_handle->pSPIx, ENABLE);
+	SPI_PeriClockControl(SPI2, ENABLE);
 	uint32_t temp = 0;
 	temp |= (pSPI_handle->SPI_cnfg.SPI_DeviceMode << SPI_CR1_MSTR);
 	if(pSPI_handle->SPI_cnfg.SPI_BusConfig == SPI_BUS_CONFIG_FD){
@@ -199,19 +198,19 @@ void SPI_DeInit(SPI_RegDef_t *pSPIx){
  */
 void SPI_SendData(SPI_RegDef_t *pSPIx, uint8_t *pTxBuffer, uint32_t len){
 	while(len > 0){
-		while(SPI_getFlagStatus(pSPIx, SPI_TXE_FLAG) == FLAG_RESET){
-			if(pSPIx->SPI_CR1 & (1 << SPI_CR1_DFF)){
-				pSPIx->SPI_DR |= *((uint16_t*)pTxBuffer);
-				len--;
-				len--;
-				(uint16_t*)pTxBuffer++;
-			}else{
-				pSPIx->SPI_DR |= *pTxBuffer;
-				len--;
-				pTxBuffer++;
-			}
+		while(SPI_getFlagStatus(pSPIx, SPI_TXE_FLAG) == FLAG_RESET);
+		if(pSPIx->SPI_CR1 & (1 << SPI_CR1_DFF)){
+			pSPIx->SPI_DR = *((uint16_t*)pTxBuffer);
+			len--;
+			len--;
+			pTxBuffer+=2;
+		}else{
+			pSPIx->SPI_DR = *pTxBuffer;
+			len--;
+			pTxBuffer++;
 		}
 	}
+	while(SPI_getFlagStatus(pSPIx, SPI_BSY_FLAG) == FLAG_SET);
 }
 
 /*
@@ -249,18 +248,18 @@ uint8_t SPI_getFlagStatus(SPI_RegDef_t *pSPIx, uint32_t flag){
  */
 void SPI_ReceiveData(SPI_RegDef_t *pSPIx,uint8_t *pRxBuffer, uint32_t len){
 	while(len > 0){
-		while(SPI_getFlagStatus(pSPIx, SPI_RXE_FLAG)){
-			if(pSPIx->SPI_SR & (1 << SPI_CR1_DFF)){
-				*((uint16_t*)pRxBuffer) = pSPIx->SPI_DR;
-				len--;
-				len--;
-				(uint16_t*)pRxBuffer++;
-			}else{
-				*pRxBuffer = pSPIx->SPI_DR;
-				len--;
-				pRxBuffer++;
-			}
+		while(SPI_getFlagStatus(pSPIx, SPI_RXE_FLAG) == FLAG_RESET);
+		if(pSPIx->SPI_CR1 & (1 << SPI_CR1_DFF)){
+			*((uint16_t*)pRxBuffer) = pSPIx->SPI_DR;
+			len--;
+			len--;
+			pRxBuffer+=2;
+		}else{
+			*pRxBuffer = pSPIx->SPI_DR;
+			len--;
+			pRxBuffer++;
 		}
+
 	}
 }
 
