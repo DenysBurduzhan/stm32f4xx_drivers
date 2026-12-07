@@ -61,16 +61,17 @@ int main(void){
 	while(1){
 //		char dummy[strlen(mess)];
 //		memset(dummy,0xFF,sizeof(dummy));
-		uint8_t status = GPIO_ReadFromInputPin(GPIOA, INTERNAL_BUTTON);
-		delay();
-		if(status == SET){
+//		uint8_t status = GPIO_ReadFromInputPin(GPIOA, INTERNAL_BUTTON);
+//		delay();
+//		if(status == SET){
 			SPI_SendData(SPI2, (uint8_t*)mess, strlen(mess));
+			while(1);
 			//SPI_SendData(SPI2, (uint8_t*)dummy, sizeof(dummy));
 //
 //
 //			SPI_ReceiveData(SPI2, (uint8_t*)echo, strlen(mess));
 //			printf("Mess : %s \n", echo);
-		}
+//		}
 
 
 	}

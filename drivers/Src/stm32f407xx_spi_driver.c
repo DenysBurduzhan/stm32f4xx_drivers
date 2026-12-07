@@ -197,20 +197,24 @@ void SPI_DeInit(SPI_RegDef_t *pSPIx){
  * @Note      - none
  */
 void SPI_SendData(SPI_RegDef_t *pSPIx, uint8_t *pTxBuffer, uint32_t len){
-	while(len > 0){
-		while(SPI_getFlagStatus(pSPIx, SPI_TXE_FLAG) == FLAG_RESET);
-		if(pSPIx->SPI_CR1 & (1 << SPI_CR1_DFF)){
-			pSPIx->SPI_DR = *((uint16_t*)pTxBuffer);
-			len--;
-			len--;
-			pTxBuffer+=2;
-		}else{
-			pSPIx->SPI_DR = *pTxBuffer;
-			len--;
-			pTxBuffer++;
-		}
-	}
-	while(SPI_getFlagStatus(pSPIx, SPI_BSY_FLAG) == FLAG_SET);
+    while(len > 0){
+        while(SPI_getFlagStatus(pSPIx, SPI_TXE_FLAG) == FLAG_RESET);
+        if(pSPIx->SPI_CR1 & (1 << SPI_CR1_DFF)){
+            pSPIx->SPI_DR = *((uint16_t*)pTxBuffer);
+            while(SPI_getFlagStatus(pSPIx, SPI_RXE_FLAG) == FLAG_RESET);
+            (void)*((volatile uint16_t*)&pSPIx->SPI_DR);
+            len--;
+            len--;
+            pTxBuffer+=2;
+        } else {
+            pSPIx->SPI_DR = *pTxBuffer;
+            while(SPI_getFlagStatus(pSPIx, SPI_RXE_FLAG) == FLAG_RESET);
+            (void)*((volatile uint8_t*)&pSPIx->SPI_DR);
+            len--;
+            pTxBuffer++;
+        }
+    }
+    while(SPI_getFlagStatus(pSPIx, SPI_BSY_FLAG) == FLAG_SET);
 }
 
 /*
