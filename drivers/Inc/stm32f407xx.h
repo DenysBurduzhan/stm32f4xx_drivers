@@ -319,7 +319,49 @@ typedef struct{
 #define I2C3_RESET() do{(RCC->RCC_APB1RSTR |= (1 << 23)); (RCC->RCC_APB1RSTR &=~ (1 << 23));} while(0)
 
 
-//SPI bits regs macroses
+//I2C bit position definitions
+
+//I2C_CR1
+#define I2C_CR1_PE 0
+#define I2C_CR1_NOSTRETCH 7
+#define I2C_CR1_START 8
+#define I2C_CR1_STOP 9
+#define I2C_CR1_ACK 10
+#define I2C_CR1_SWRST 15
+
+//I2C_CR2
+#define I2C_CR2_FREQ 5
+#define I2C_CR2_ITERREN 8
+#define I2C_CR2_ITEVTEN 9
+#define I2C_CR2_ITBUFEN 10
+
+//I2C_SR1
+#define I2C_SR1_SB 0
+#define I2C_SR1_ADDR 1
+#define I2C_SR1_BTF 2
+#define I2C_SR1_ADD10 3
+#define I2C_SR1_STOPF 4
+#define I2C_SR1_RXNE 6
+#define I2C_SR1_TXE 7
+#define I2C_SR1_BERR 8
+#define I2C_SR1_ARLO 9
+#define I2C_SR1_AF 10
+#define I2C_SR1_OVR 11
+#define I2C_SR1_TIMEOUT 14
+
+//I2C_SR2
+#define I2C_SR2_MSL 0
+#define I2C_SR2_BUSY 1
+#define I2C_SR2_TRA 2
+#define I2C_SR2_GENCALL 4
+#define I2C_SR2_DUALF 7
+
+//I2C_CCR
+#define I2C_CCR_CRR 11
+#define I2C_CCR_DUTY 14
+#define I2C_CCR_FS 15
+
+//SPI bit position definitions
 //SPI_CR1
 #define SPI_CR1_CPHA 0
 #define SPI_CR1_CPOL 1
