@@ -201,6 +201,10 @@ typedef struct{
 #define SPI5 ((SPI_RegDef_t*)SPI5_ADDR)
 #define SPI6 ((SPI_RegDef_t*)SPI6_ADDR)
 
+#define I2C1 ((I2C_RegDef_t*)I2C1_ADDR)
+#define I2C2 ((I2C_RegDef_t*)I2C2_ADDR)
+#define I2C3 ((I2C_RegDef_t*)I2C3_ADDR)
+
 #define RCC ((RCC_RegDef_t*)RCC_BASEADDR)
 
 #define EXTI ((EXTI_RegDef_t*)EXTI_BASEADDR)
@@ -308,6 +312,12 @@ typedef struct{
 #define SPI4_RESET() do{(RCC->RCC_APB2RSTR |= (1 << 13)); (RCC->RCC_APB2RSTR &=~ (1 << 13));} while(0)
 #define SPI5_RESET() do{(RCC->RCC_APB2RSTR |= (1 << 20)); (RCC->RCC_APB2RSTR &=~ (1 << 20));} while(0)
 #define SPI6_RESET() do{(RCC->RCC_APB2RSTR |= (1 << 21)); (RCC->RCC_APB2RSTR &=~ (1 << 21));} while(0)
+
+//reset I2C macros
+#define I2C1_RESET() do{(RCC->RCC_APB1RSTR |= (1 << 21)); (RCC->RCC_APB1RSTR &=~ (1 << 21));} while(0)
+#define I2C2_RESET() do{(RCC->RCC_APB1RSTR |= (1 << 22)); (RCC->RCC_APB1RSTR &=~ (1 << 22));} while(0)
+#define I2C3_RESET() do{(RCC->RCC_APB1RSTR |= (1 << 23)); (RCC->RCC_APB1RSTR &=~ (1 << 23));} while(0)
+
 
 //SPI bits regs macroses
 //SPI_CR1
