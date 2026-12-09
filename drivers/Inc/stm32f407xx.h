@@ -89,6 +89,18 @@
 
 
 //Peripheral structures
+typedef struct{
+	__vol uint32_t I2C_CR1;
+	__vol uint32_t I2C_CR2;
+	__vol uint32_t I2C_OAR1;
+	__vol uint32_t I2C_OAR2;
+	__vol uint32_t I2C_DR;
+	__vol uint32_t I2C_SR1;
+	__vol uint32_t I2C_SR2;
+	__vol uint32_t I2C_CCR;
+	__vol uint32_t I2C_TRISE;
+	__vol uint32_t I2C_FLTR;
+}I2C_RegDef_t;
 
 typedef struct{
 	__vol uint32_t SPI_CR1;
