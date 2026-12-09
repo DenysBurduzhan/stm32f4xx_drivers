@@ -66,11 +66,6 @@ int main(void){
 //		if(status == SET){
 			SPI_SendData(SPI2, (uint8_t*)mess, strlen(mess));
 			while(1);
-			//SPI_SendData(SPI2, (uint8_t*)dummy, sizeof(dummy));
-//
-//
-//			SPI_ReceiveData(SPI2, (uint8_t*)echo, strlen(mess));
-//			printf("Mess : %s \n", echo);
 //		}
 
 
