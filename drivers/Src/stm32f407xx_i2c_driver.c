@@ -46,12 +46,27 @@ void I2C_DeInit(I2C_RegDef_t *pI2Cx){
 
 
 //get flag status
-uint8_t I2C_getFlagStatus(I2C_RegDef_t *pI2Cx, uint32_t flag);
+uint8_t I2C_getFlagStatus(I2C_RegDef_t *pI2Cx, uint32_t flag){
 
+}
 
 //ISR cnfg and handling
-void I2C_IRQConfig(uint8_t IRQNumber, uint8_t ENorDI);
-void I2C_IRQ_Priority_Cnfg(uint8_t IRQNumber, uint8_t IRQPriority);
+void I2C_IRQConfig(uint8_t IRQNumber, uint8_t ENorDI){
+	uint8_t iprx = IRQNumber / 32;
+	uint8_t sector = IRQNumber % 32;
+	if(ENorDI == ENABLE){
+		*(NVIC_ISER0 + iprx) = (1 << sector);
+	}else{
+		*(NVIC_ICER0 + iprx) = (1 << sector);
+	}
+}
+void I2C_IRQ_Priority_Cnfg(uint8_t IRQNumber, uint8_t IRQPriority){
+	uint8_t iprx = IRQNumber / 4;
+	uint8_t sector = IRQNumber % 4;
+	uint8_t shift_to = (8 * sector) + (8 - NO_PRIOR_BITS_IMPL);
+	*(NVIC_IPR_BASE_ADDR + iprx) &= ~(0xFU << shift_to);
+	*(NVIC_IPR_BASE_ADDR + iprx) |= ((uint32_t)IRQPriority << shift_to);
+}
 
 //Application callback
 void I2C_ApplicationEvent_CallBack(I2C_Handle_t *pI2C_handle, uint8_t event){

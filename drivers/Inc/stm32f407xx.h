@@ -423,6 +423,11 @@ typedef struct{
 #define IRQ_NO_SPI2 36
 #define IRQ_NO_SPI3 51
 
+// Interrupt request numbers for I2C
+#define IRQ_NO_I2C1 31
+#define IRQ_NO_I2C2 33
+#define IRQ_NO_I2C3 72
+
 
 #include "stm32f407xx_gpio_driver.h"
 #include "stm32f407xx_spi_driver.h"
