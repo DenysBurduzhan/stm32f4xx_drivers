@@ -19,7 +19,7 @@ typedef struct{
 
 //I2C SCLSpeed
 #define I2C_SCL_SPEED_SM 100000
-#define I2C_SCL_SPEED_FM 100000
+#define I2C_SCL_SPEED_FM 400000
 
 //I2C ACKControl
 #define I2C_ACK_EN 1
@@ -40,6 +40,9 @@ void I2C_peripheral_control(I2C_RegDef_t *pI2Cx, uint8_t ENorDI);
 //Init and De-Init
 void I2C_Init(I2C_Handle_t *pI2C_handle);
 void I2C_DeInit(I2C_RegDef_t *pI2Cx);
+
+//get CCR method
+uint16_t CCRCounter(I2C_Handle_t *pI2C_handle);
 
 //Data send and receive
 

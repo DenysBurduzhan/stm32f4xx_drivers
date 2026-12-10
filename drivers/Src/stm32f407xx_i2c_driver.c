@@ -31,7 +31,46 @@ void I2C_peripheral_control(I2C_RegDef_t *pI2Cx, uint8_t ENorDI){
 }
 
 //Init and De-Init
-void I2C_Init(I2C_Handle_t *pI2C_handle);
+void I2C_Init(I2C_Handle_t *pI2C_handle){
+	I2C_PeriClockControl(pI2C_handle->pI2Cx, ENABLE);
+	if(pI2C_handle->config.I2C_SCLSpeed <= I2C_SCL_SPEED_SM){
+		pI2C_handle->pI2Cx->I2C_CCR &=~ (1 << I2C_CCR_FS);
+		pI2C_handle->pI2Cx->I2C_CR2 |= (0b010000 << I2C_CR2_FREQ);
+		pI2C_handle->pI2Cx->I2C_CCR |= (CCRCounter(pI2C_handle) << I2C_CCR_CRR);
+	}else if(pI2C_handle->config.I2C_SCLSpeed <= I2C_SCL_SPEED_FM && pI2C_handle->config.I2C_SCLSpeed > I2C_SCL_SPEED_SM){
+		pI2C_handle->pI2Cx->I2C_CCR = (1 << I2C_CCR_FS);
+		if(pI2C_handle->config.I2C_FMDutyCycle == I2C_FM_DUTY_2){
+			pI2C_handle->pI2Cx->I2C_CCR &=~ (1 << I2C_CCR_DUTY);
+		}else if(pI2C_handle->config.I2C_FMDutyCycle == I2C_FM_DUTY_16_9){
+			pI2C_handle->pI2Cx->I2C_CCR |= (1 << I2C_CCR_DUTY);
+		}
+		pI2C_handle->pI2Cx->I2C_CR2 |= (0b010000 << I2C_CR2_FREQ);
+		pI2C_handle->pI2Cx->I2C_CCR |= (CCRCounter(pI2C_handle) << I2C_CCR_CRR);
+	}
+//addr
+	pI2C_handle->pI2Cx->I2C_CR1 |= (pI2C_handle->config.I2C_ACKControl << 10);
+}
+
+uint16_t CCRCounter(I2C_Handle_t *pI2C_handle){
+    uint32_t I2CXSpeed = pI2C_handle->config.I2C_SCLSpeed;
+    uint32_t APB1_speed = 16U * 1000U * 1000U;
+    if(I2CXSpeed == 0U){
+        return 0;
+    }
+    if(I2CXSpeed <= I2C_SCL_SPEED_SM){
+        return (APB1_speed + (2U * I2CXSpeed) - 1U) / (2U * I2CXSpeed);
+    }
+    else if(I2CXSpeed <= I2C_SCL_SPEED_FM){
+        if(pI2C_handle->config.I2C_FMDutyCycle == I2C_FM_DUTY_2){
+            return (APB1_speed + (3U * I2CXSpeed) - 1U) / (3U * I2CXSpeed);
+        }
+        else if(pI2C_handle->config.I2C_FMDutyCycle == I2C_FM_DUTY_16_9){
+            return (APB1_speed + (25U * I2CXSpeed) - 1U) / (25U * I2CXSpeed);
+        }
+    }
+    return 0;
+}
+
 void I2C_DeInit(I2C_RegDef_t *pI2Cx){
 	if(pI2Cx == I2C1){
 		I2C1_RESET();
