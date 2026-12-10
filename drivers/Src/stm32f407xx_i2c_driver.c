@@ -22,7 +22,13 @@ void I2C_PeriClockControl(I2C_RegDef_t *pI2Cx, uint8_t ENorDI){
 }
 
 //I2C peripheral control
-void I2C_peripheral_control(I2C_RegDef_t *pI2Cx, uint8_t ENorDI);
+void I2C_peripheral_control(I2C_RegDef_t *pI2Cx, uint8_t ENorDI){
+	if(ENorDI == ENABLE){
+		pI2Cx->I2C_CR1 |= 1 << I2C_CR1_PE;
+	}else{
+		pI2Cx->I2C_CR1 &=~ 1 << I2C_CR1_PE;
+	}
+}
 
 //Init and De-Init
 void I2C_Init(I2C_Handle_t *pI2C_handle);
