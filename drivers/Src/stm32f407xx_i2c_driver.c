@@ -32,7 +32,15 @@ void I2C_peripheral_control(I2C_RegDef_t *pI2Cx, uint8_t ENorDI){
 
 //Init and De-Init
 void I2C_Init(I2C_Handle_t *pI2C_handle);
-void I2C_DeInit(I2C_RegDef_t *pI2Cx);
+void I2C_DeInit(I2C_RegDef_t *pI2Cx){
+	if(pI2Cx == I2C1){
+		I2C1_RESET();
+	}else if(pI2Cx == I2C2){
+		I2C2_RESET();
+	}else if(pI2Cx == I2C3){
+		I2C3_RESET();
+	}
+}
 
 //Data send and receive
 
