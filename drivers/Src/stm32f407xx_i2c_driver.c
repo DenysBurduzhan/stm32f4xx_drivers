@@ -2,6 +2,9 @@
 
 uint16_t AHB_Prescaler[] = {2,4,8,16,64,128,256,512};
 uint16_t APB1_Prescaler[] = {2,4,8,16};
+
+static void I2C_GenerateStartCondition(I2C_RegDef_t *pI2Cx);
+static void I2C_ExecureAddressPhase(I2C_RegDef_t *pI2Cx, uint8_t SlaveAddr);
 //Clock setup
 void I2C_PeriClockControl(I2C_RegDef_t *pI2Cx, uint8_t ENorDI){
 	if(ENorDI == ENABLE){
@@ -120,11 +123,28 @@ void I2C_DeInit(I2C_RegDef_t *pI2Cx){
 }
 
 //Data send and receive
+void I2C_MasterSendData(I2C_Handle_t *pI2CHandle, uint8_t *pTxBuffer, uint32_t len, uint8_t SlaveAddr){
+	I2C_GenerateStartCondition(pI2CHandle->pI2Cx);
+	while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_SB));
+	I2C_ExecureAddressPhase(pI2CHandle->pI2Cx, SlaveAddr);
+	while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_ADDR));
+}
 
+static void I2C_GenerateStartCondition(I2C_RegDef_t *pI2Cx){
+	pI2Cx->I2C_CR1 |= (1 << I2C_CR1_START);
+}
+
+
+static void I2C_ExecureAddressPhase(I2C_RegDef_t *pI2Cx, uint8_t SlaveAddr){
+	pI2Cx->I2C_DR |= (SlaveAddr << 1);
+}
 
 //get flag status
 uint8_t I2C_getFlagStatus(I2C_RegDef_t *pI2Cx, uint32_t flag){
-
+	if(pI2Cx->I2C_CR1 & flag){
+		return FLAG_SET;
+	}
+	return FLAG_RESET;
 }
 
 //ISR cnfg and handling
