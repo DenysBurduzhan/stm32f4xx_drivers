@@ -64,22 +64,32 @@ uint32_t RCC_GetPCLK1Value(void){
 //Init and De-Init
 void I2C_Init(I2C_Handle_t *pI2C_handle){
 	I2C_PeriClockControl(pI2C_handle->pI2Cx, ENABLE);
+	uint32_t tempreg = 0;
+	tempreg |= (pI2C_handle->config.I2C_ACKControl << I2C_CR1_ACK);
+	pI2C_handle->pI2Cx->I2C_CR1 = tempreg;
+
+	tempreg = 0;
+	tempreg = RCC_GetPCLK1Value() / 1000000U;
+	pI2C_handle->pI2Cx->I2C_CR2 = (tempreg & 0x3F);
+
+	tempreg = 0;
+	tempreg |= (pI2C_handle->config.I2C_DeviceAddress << 1);
+	tempreg |= (1 << 14);
+	pI2C_handle->pI2Cx->I2C_OAR1 = tempreg;
+
+	tempreg = 0;
 	if(pI2C_handle->config.I2C_SCLSpeed <= I2C_SCL_SPEED_SM){
-		pI2C_handle->pI2Cx->I2C_CCR &=~ (1 << I2C_CCR_FS);
-		pI2C_handle->pI2Cx->I2C_CR2 |= (0b010000 << I2C_CR2_FREQ);
-		pI2C_handle->pI2Cx->I2C_CCR |= (CCRCounter(pI2C_handle) << I2C_CCR_CRR);
-	}else if(pI2C_handle->config.I2C_SCLSpeed <= I2C_SCL_SPEED_FM && pI2C_handle->config.I2C_SCLSpeed > I2C_SCL_SPEED_SM){
-		pI2C_handle->pI2Cx->I2C_CCR = (1 << I2C_CCR_FS);
-		if(pI2C_handle->config.I2C_FMDutyCycle == I2C_FM_DUTY_2){
-			pI2C_handle->pI2Cx->I2C_CCR &=~ (1 << I2C_CCR_DUTY);
-		}else if(pI2C_handle->config.I2C_FMDutyCycle == I2C_FM_DUTY_16_9){
-			pI2C_handle->pI2Cx->I2C_CCR |= (1 << I2C_CCR_DUTY);
-		}
-		pI2C_handle->pI2Cx->I2C_CR2 |= (0b010000 << I2C_CR2_FREQ);
-		pI2C_handle->pI2Cx->I2C_CCR |= (CCRCounter(pI2C_handle) << I2C_CCR_CRR);
+		tempreg &=~ (1 << I2C_CCR_FS);
+	}else{
+		tempreg |= (1 << I2C_CCR_FS);
+		tempreg |= (pI2C_handle->config.I2C_FMDutyCycle << I2C_CCR_DUTY);
 	}
-//addr
-	pI2C_handle->pI2Cx->I2C_CR1 |= (pI2C_handle->config.I2C_ACKControl << 10);
+	pI2C_handle->pI2Cx->I2C_CCR = tempreg;
+
+	tempreg = 0;
+	uint16_t ccr_value = CCRCounter(pI2C_handle);
+	tempreg |= ccr_value & 0xFFF;
+	pI2C_handle->pI2Cx->I2C_CCR = tempreg;
 }
 
 uint16_t CCRCounter(I2C_Handle_t *pI2C_handle){
@@ -88,14 +98,14 @@ uint16_t CCRCounter(I2C_Handle_t *pI2C_handle){
         return 0;
     }
     if(I2CXSpeed <= I2C_SCL_SPEED_SM){
-        return (RCC_GetPCLK1Value() + (2U * I2CXSpeed) - 1U) / (2U * I2CXSpeed);
+        return (RCC_GetPCLK1Value() / (2U * I2CXSpeed));
     }
     else if(I2CXSpeed <= I2C_SCL_SPEED_FM){
         if(pI2C_handle->config.I2C_FMDutyCycle == I2C_FM_DUTY_2){
-            return (RCC_GetPCLK1Value() + (3U * I2CXSpeed) - 1U) / (3U * I2CXSpeed);
+            return (RCC_GetPCLK1Value( ) / (3U * I2CXSpeed));
         }
         else if(pI2C_handle->config.I2C_FMDutyCycle == I2C_FM_DUTY_16_9){
-            return (RCC_GetPCLK1Value() + (25U * I2CXSpeed) - 1U) / (25U * I2CXSpeed);
+            return (RCC_GetPCLK1Value() / (25U * I2CXSpeed));
         }
     }
     return 0;
