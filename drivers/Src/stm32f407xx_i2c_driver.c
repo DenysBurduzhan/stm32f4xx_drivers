@@ -131,15 +131,14 @@ void I2C_MasterSendData(I2C_Handle_t *pI2CHandle, uint8_t *pTxBuffer, uint32_t l
 	I2C_ExecuteAddressPhase(pI2CHandle->pI2Cx, SlaveAddr);
 	while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_ADDR));
 	I2C_ClearADDRFlag(pI2CHandle->pI2Cx);
-	if(len > 0){
+	while(len > 0){
 		while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_TXE));
 		pI2CHandle->pI2Cx->I2C_DR |= *pTxBuffer;
 		len--;
 		pTxBuffer++;
-	}else{
-		while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_TXE) && !I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_BTF));
-		I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
 	}
+	while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_TXE) && !I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_BTF));
+	I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
 }
 
 static void I2C_GenerateStartCondition(I2C_RegDef_t *pI2Cx){
