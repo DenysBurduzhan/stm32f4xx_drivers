@@ -40,7 +40,7 @@ uint32_t RCC_GetPCLK1Value(void){
 
 	if(clksrc == 0){
 		SysSlk = 16U * 1000U * 1000U;
-	}else if(clksrc == 0){
+	}else if(clksrc == 1){
 		SysSlk = 8U * 1000U * 1000U;
 	}
 
@@ -79,16 +79,14 @@ void I2C_Init(I2C_Handle_t *pI2C_handle){
 
 	tempreg = 0;
 	if(pI2C_handle->config.I2C_SCLSpeed <= I2C_SCL_SPEED_SM){
-		tempreg &=~ (1 << I2C_CCR_FS);
+		tempreg &=~ (1U << I2C_CCR_FS);
 	}else{
-		tempreg |= (1 << I2C_CCR_FS);
+		tempreg |= (1U << I2C_CCR_FS);
 		tempreg |= (pI2C_handle->config.I2C_FMDutyCycle << I2C_CCR_DUTY);
 	}
-	pI2C_handle->pI2Cx->I2C_CCR = tempreg;
-
-	tempreg = 0;
 	uint16_t ccr_value = CCRCounter(pI2C_handle);
-	tempreg |= ccr_value & 0xFFF;
+	tempreg |= (ccr_value & 0xFFF);
+
 	pI2C_handle->pI2Cx->I2C_CCR = tempreg;
 }
 
