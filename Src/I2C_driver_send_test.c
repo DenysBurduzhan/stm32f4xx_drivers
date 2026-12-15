@@ -6,7 +6,7 @@
 
 #define I2C_SCL_LINE GPIO_PIN_6
 #define I2C_SDA_LINE  GPIO_PIN_7
-#define SLAVE_ADDR 0xD2
+#define SLAVE_ADDR 0x69
 #define INTERNAL_BUTTON 0
 
 void delay(void){
