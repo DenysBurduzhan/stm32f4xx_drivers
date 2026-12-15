@@ -19,31 +19,30 @@ int main(void){
 
 	uint8_t mess[] = "Hello World\n";
 
-	GPIO_handle_t gpio_settings;
+	GPIO_handle_t i2c_gpio_settings, button;
 	I2C_Handle_t i2c1;
 
-	memset(&gpio_settings,0,sizeof(gpio_settings));
 
-	gpio_settings.pGPIOx = GPIOA;
-	gpio_settings.GPIO_cnfg.GPIO_PinMode = GPIO_MODE_INPUT;
-	gpio_settings.GPIO_cnfg.GPIO_PinNumber = INTERNAL_BUTTON;
-	gpio_settings.GPIO_cnfg.GPIO_PinSpeed = GPIO_SPEED_VHIGH;
-	gpio_settings.GPIO_cnfg.GPIO_PinPuPd = GPIO_PUPD_NAN;
+	button.pGPIOx = GPIOA;
+	button.GPIO_cnfg.GPIO_PinMode = GPIO_MODE_INPUT;
+	button.GPIO_cnfg.GPIO_PinNumber = INTERNAL_BUTTON;
+	button.GPIO_cnfg.GPIO_PinSpeed = GPIO_SPEED_VHIGH;
+	button.GPIO_cnfg.GPIO_PinPuPd = GPIO_PUPD_NAN;
 
-	GPIO_Init(&gpio_settings);
+	GPIO_Init(&button);
 
-	gpio_settings.pGPIOx = GPIOB;
-	gpio_settings.GPIO_cnfg.GPIO_PinMode = GPIO_MODE_ALTFUN;
-	gpio_settings.GPIO_cnfg.GPIO_PinALTFuncMode = 4;
-	gpio_settings.GPIO_cnfg.GPIO_PinOPType = GPIO_TYPE_OD;
-	gpio_settings.GPIO_cnfg.GPIO_PinPuPd = GPIO_PU;
-	gpio_settings.GPIO_cnfg.GPIO_PinSpeed = GPIO_SPEED_VHIGH;
+	i2c_gpio_settings.pGPIOx = GPIOB;
+	i2c_gpio_settings.GPIO_cnfg.GPIO_PinMode = GPIO_MODE_ALTFUN;
+	i2c_gpio_settings.GPIO_cnfg.GPIO_PinALTFuncMode = 4;
+	i2c_gpio_settings.GPIO_cnfg.GPIO_PinOPType = GPIO_TYPE_OD;
+	i2c_gpio_settings.GPIO_cnfg.GPIO_PinPuPd = GPIO_PU;
+	i2c_gpio_settings.GPIO_cnfg.GPIO_PinSpeed = GPIO_SPEED_VHIGH;
 
-	gpio_settings.GPIO_cnfg.GPIO_PinNumber = I2C_SCL_LINE;
-	GPIO_Init(&gpio_settings);
+	i2c_gpio_settings.GPIO_cnfg.GPIO_PinNumber = I2C_SCL_LINE;
+	GPIO_Init(&i2c_gpio_settings);
 
-	gpio_settings.GPIO_cnfg.GPIO_PinNumber = I2C_SDA_LINE;
-	GPIO_Init(&gpio_settings);
+	i2c_gpio_settings.GPIO_cnfg.GPIO_PinNumber = I2C_SDA_LINE;
+	GPIO_Init(&i2c_gpio_settings);
 
 
 	i2c1.pI2Cx = I2C1;
