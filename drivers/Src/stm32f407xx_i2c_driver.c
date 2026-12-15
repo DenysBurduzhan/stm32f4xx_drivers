@@ -171,7 +171,7 @@ static void I2C_ClearADDRFlag(I2C_RegDef_t *pI2Cx){
 
 //get flag status
 uint8_t I2C_getFlagStatus(I2C_RegDef_t *pI2Cx, uint32_t flag){
-	if(pI2Cx->I2C_CR1 & flag){
+	if(pI2Cx->I2C_SR1 & flag){
 		return FLAG_SET;
 	}
 	return FLAG_RESET;
