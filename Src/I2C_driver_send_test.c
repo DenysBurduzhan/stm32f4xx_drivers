@@ -58,7 +58,6 @@ int main(void){
 
 
 		I2C_MasterSendData(&i2c1, mess, strlen((char*)mess),SLAVE_ADDR);
-		printf("%s", "Hi");
 	}
 	return 0;
 }

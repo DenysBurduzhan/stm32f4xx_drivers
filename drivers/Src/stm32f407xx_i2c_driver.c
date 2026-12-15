@@ -164,8 +164,8 @@ static void I2C_ExecuteAddressPhase(I2C_RegDef_t *pI2Cx, uint8_t SlaveAddr){
 }
 
 static void I2C_ClearADDRFlag(I2C_RegDef_t *pI2Cx){
-	uint32_t dummyRead = pI2Cx->I2C_CR1;
-	dummyRead = pI2Cx->I2C_CR2;
+	uint32_t dummyRead = pI2Cx->I2C_SR1;
+	dummyRead = pI2Cx->I2C_SR2;
 	(void)dummyRead;
 }
 
