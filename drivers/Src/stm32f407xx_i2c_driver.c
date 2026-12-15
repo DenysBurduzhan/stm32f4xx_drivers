@@ -93,6 +93,15 @@ void I2C_Init(I2C_Handle_t *pI2C_handle){
 	tempreg |= (ccr_value & 0xFFF);
 
 	pI2C_handle->pI2Cx->I2C_CCR = tempreg;
+
+	tempreg = 0;
+	if(pI2C_handle->config.I2C_SCLSpeed <= I2C_SCL_SPEED_SM){
+		tempreg |= (RCC_GetPCLK1Value() / 1000000U) + 1;
+	}else{
+		tempreg |= ((RCC_GetPCLK1Value() * 300) / 1000000000U) + 1;
+	}
+
+	pI2C_handle->pI2Cx->I2C_TRISE = (tempreg & 0x3F);
 }
 
 uint16_t CCRCounter(I2C_Handle_t *pI2C_handle){
