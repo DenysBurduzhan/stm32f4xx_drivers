@@ -142,7 +142,7 @@ void I2C_MasterSendData(I2C_Handle_t *pI2CHandle, uint8_t *pTxBuffer, uint32_t l
 	I2C_ClearADDRFlag(pI2CHandle->pI2Cx);
 	while(len > 0){
 		while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_TXE));
-		pI2CHandle->pI2Cx->I2C_DR |= *pTxBuffer;
+		pI2CHandle->pI2Cx->I2C_DR = *pTxBuffer;
 		len--;
 		pTxBuffer++;
 	}
@@ -160,7 +160,7 @@ static void I2C_GenerateStopCondition(I2C_RegDef_t *pI2Cx){
 
 
 static void I2C_ExecuteAddressPhase(I2C_RegDef_t *pI2Cx, uint8_t SlaveAddr){
-	pI2Cx->I2C_DR |= (SlaveAddr << 1);
+	pI2Cx->I2C_DR = (SlaveAddr << 1);
 }
 
 static void I2C_ClearADDRFlag(I2C_RegDef_t *pI2Cx){
