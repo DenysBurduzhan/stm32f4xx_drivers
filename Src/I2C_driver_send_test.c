@@ -52,8 +52,8 @@ int main(void){
 	I2C_Init(&i2c1);
 	I2C_peripheral_control(I2C1, ENABLE);
 	while(1){
-//		while(!GPIO_ReadFromInputPin(GPIOA, INTERNAL_BUTTON));
-//		delay();
+		while(!GPIO_ReadFromInputPin(GPIOA, INTERNAL_BUTTON));
+		delay();
 
 
 		I2C_MasterSendData(&i2c1, mess, strlen((char*)mess),SLAVE_ADDR);
