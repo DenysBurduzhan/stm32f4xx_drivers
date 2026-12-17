@@ -141,10 +141,10 @@ void I2C_MasterReceiveData(I2C_Handle_t *pI2CHandle, uint8_t *pRxBuffer, uint32_
 	I2C_ExecuteAddressPhase(pI2CHandle->pI2Cx, SlaveAddr,READ);
 	while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_ADDR));
 	if(len == 1){
-		I2C_ACK_Config(pI2CHandle->pI2Cx, DISABLE);
+		I2C_ACK_Config(pI2CHandle->pI2Cx, I2C_ACK_DI);
+		I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
 		I2C_ClearADDRFlag(pI2CHandle->pI2Cx);
 		while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_RXNE));
-		I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
 		*pRxBuffer = pI2CHandle->pI2Cx->I2C_DR;
 		return;
 	}
@@ -153,18 +153,20 @@ void I2C_MasterReceiveData(I2C_Handle_t *pI2CHandle, uint8_t *pRxBuffer, uint32_
 		for(uint32_t i = len; i > 0; i--){
 			while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_RXNE));
 			if(i == 2){
-				I2C_ACK_Config(pI2CHandle->pI2Cx, DISABLE);
+				I2C_ACK_Config(pI2CHandle->pI2Cx, I2C_ACK_DI);
 				I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
 			}
 			*pRxBuffer = pI2CHandle->pI2Cx->I2C_DR;
 			pRxBuffer++;
 		}
 	}
-	I2C_ACK_Config(pI2CHandle->pI2Cx, ENABLE);
+	if(pI2CHandle->config.I2C_ACKControl == I2C_ACK_EN){
+		I2C_ACK_Config(pI2CHandle->pI2Cx, I2C_ACK_EN);
+	}
 }
 
 static void I2C_ACK_Config(I2C_RegDef_t *pI2Cx, uint8_t status){
-	if(status == DISABLE){
+	if(status == I2C_ACK_DI){
 		pI2Cx->I2C_CR1 &=~ (1 << I2C_CR1_ACK);
 	}else{
 		pI2Cx->I2C_CR1 |= (1 << I2C_CR1_ACK);
