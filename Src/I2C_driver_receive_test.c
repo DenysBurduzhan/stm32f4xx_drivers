@@ -65,13 +65,18 @@ int main(void){
 		delay();
 
 		I2C_MasterSendData(&i2c1, &command_for_reading_len, 1,SLAVE_ADDR,I2C_DI_SR);
+		delay();
+
 		I2C_MasterReceiveData(&i2c1, &len, 1, SLAVE_ADDR, I2C_DI_SR);
 
 		I2C_MasterSendData(&i2c1, &command_for_reading_data, 1,SLAVE_ADDR, I2C_DI_SR);
+		delay();
+
 		I2C_MasterReceiveData(&i2c1, rx_buff, len, SLAVE_ADDR, I2C_DI_SR);
 
-		rx_buff[len + 1] = '\0';
-		printf("rx mess: %s", (char*)rx_buff);
+		rx_buff[len] = '\0';
+		 printf("Received length: %d\n", len);
+		 printf("rx mess: %s", (char*)rx_buff);
 	}
 	return 0;
 }
