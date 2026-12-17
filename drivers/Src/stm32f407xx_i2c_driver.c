@@ -135,7 +135,7 @@ void I2C_DeInit(I2C_RegDef_t *pI2Cx){
 }
 
 //Data send and receive
-void I2C_MasterReceiveData(I2C_Handle_t *pI2CHandle, uint8_t *pRxBuffer, uint32_t len, uint8_t SlaveAddr){
+void I2C_MasterReceiveData(I2C_Handle_t *pI2CHandle, uint8_t *pRxBuffer, uint32_t len, uint8_t SlaveAddr, uint8_t Sr){
 	I2C_GenerateStartCondition(pI2CHandle->pI2Cx);
 	while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_SB));
 	I2C_ExecuteAddressPhase(pI2CHandle->pI2Cx, SlaveAddr,READ);
@@ -144,7 +144,9 @@ void I2C_MasterReceiveData(I2C_Handle_t *pI2CHandle, uint8_t *pRxBuffer, uint32_
 		I2C_ACK_Config(pI2CHandle->pI2Cx, I2C_ACK_DI);
 		I2C_ClearADDRFlag(pI2CHandle->pI2Cx);
 		while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_RXNE));
-		I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
+		if(Sr == I2C_DI_SR){
+			I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
+		}
 		*pRxBuffer = pI2CHandle->pI2Cx->I2C_DR;
 	}
 	if(len > 1){
@@ -153,7 +155,9 @@ void I2C_MasterReceiveData(I2C_Handle_t *pI2CHandle, uint8_t *pRxBuffer, uint32_
 			while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_RXNE));
 			if(i == 2){
 				I2C_ACK_Config(pI2CHandle->pI2Cx, I2C_ACK_DI);
-				I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
+				if(Sr == I2C_DI_SR){
+					I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
+				}
 			}
 			*pRxBuffer = pI2CHandle->pI2Cx->I2C_DR;
 			pRxBuffer++;
@@ -172,7 +176,7 @@ void I2C_ACK_Config(I2C_RegDef_t *pI2Cx, uint8_t status){
 	}
 }
 
-void I2C_MasterSendData(I2C_Handle_t *pI2CHandle, uint8_t *pTxBuffer, uint32_t len, uint8_t SlaveAddr){
+void I2C_MasterSendData(I2C_Handle_t *pI2CHandle, uint8_t *pTxBuffer, uint32_t len, uint8_t SlaveAddr, uint8_t Sr){
 	I2C_GenerateStartCondition(pI2CHandle->pI2Cx);
 	while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_SB));
 	I2C_ExecuteAddressPhase(pI2CHandle->pI2Cx, SlaveAddr,WRITE);
@@ -185,7 +189,10 @@ void I2C_MasterSendData(I2C_Handle_t *pI2CHandle, uint8_t *pTxBuffer, uint32_t l
 		pTxBuffer++;
 	}
 	while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_TXE) && !I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_BTF));
-	I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
+
+	if(Sr == I2C_DI_SR){
+		I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
+	}
 }
 
 static void I2C_GenerateStartCondition(I2C_RegDef_t *pI2Cx){
