@@ -7,7 +7,7 @@ static void I2C_GenerateStartCondition(I2C_RegDef_t *pI2Cx);
 static void I2C_ExecuteAddressPhase(I2C_RegDef_t *pI2Cx, uint8_t SlaveAddr,uint8_t type_of_operation);
 static void I2C_ClearADDRFlag(I2C_RegDef_t *pI2Cx);
 static void I2C_GenerateStopCondition(I2C_RegDef_t *pI2Cx);
-static void ACK_Config(I2C_RegDef_t *pI2Cx, uint8_t status);
+static void I2C_ACK_Config(I2C_RegDef_t *pI2Cx, uint8_t status);
 //Clock setup
 void I2C_PeriClockControl(I2C_RegDef_t *pI2Cx, uint8_t ENorDI){
 	if(ENorDI == ENABLE){
@@ -141,7 +141,7 @@ void I2C_MasterReceiveData(I2C_Handle_t *pI2CHandle, uint8_t *pRxBuffer, uint32_
 	I2C_ExecuteAddressPhase(pI2CHandle->pI2Cx, SlaveAddr,READ);
 	while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_ADDR));
 	if(len == 1){
-		ACK_Config(pI2CHandle->pI2Cx, DISABLE);
+		I2C_ACK_Config(pI2CHandle->pI2Cx, DISABLE);
 		I2C_ClearADDRFlag(pI2CHandle->pI2Cx);
 		while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_RXNE));
 		I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
@@ -153,17 +153,17 @@ void I2C_MasterReceiveData(I2C_Handle_t *pI2CHandle, uint8_t *pRxBuffer, uint32_
 		for(uint32_t i = len; i > 0; i--){
 			while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_RXNE));
 			if(i == 2){
-				ACK_Config(pI2CHandle->pI2Cx, DISABLE);
+				I2C_ACK_Config(pI2CHandle->pI2Cx, DISABLE);
 				I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
 			}
 			*pRxBuffer = pI2CHandle->pI2Cx->I2C_DR;
 			pRxBuffer++;
 		}
 	}
-	ACK_Config(pI2CHandle->pI2Cx, ENABLE);
+	I2C_ACK_Config(pI2CHandle->pI2Cx, ENABLE);
 }
 
-static void ACK_Config(I2C_RegDef_t *pI2Cx, uint8_t status){
+static void I2C_ACK_Config(I2C_RegDef_t *pI2Cx, uint8_t status){
 	if(status == DISABLE){
 		pI2Cx->I2C_CR1 &=~ (1 << I2C_CR1_ACK);
 	}else{
