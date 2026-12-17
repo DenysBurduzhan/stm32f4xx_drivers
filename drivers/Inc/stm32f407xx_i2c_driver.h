@@ -42,6 +42,10 @@ typedef struct{
 #define I2C_FLAG_OVR (1 << I2C_SR1_OVR)
 #define I2C_FLAG_TIMEOUT (1 << I2C_SR1_TIMEOUT)
 
+//I2C read/write operation definitions
+#define READ 0
+#define WRITE 1
+
 //peripheral functions
 
 //Clock setup
@@ -58,6 +62,7 @@ void I2C_DeInit(I2C_RegDef_t *pI2Cx);
 uint16_t CCRCounter(I2C_Handle_t *pI2C_handle);
 
 //Data send and receive
+void I2C_MasterReceiveData(I2C_Handle_t *pI2CHandle, uint8_t *pRxBuffer, uint32_t len, uint8_t SlaveAddr);
 void I2C_MasterSendData(I2C_Handle_t *pI2CHandle, uint8_t *pTxBuffer, uint32_t len, uint8_t SlaveAddr);
 
 //get flag status

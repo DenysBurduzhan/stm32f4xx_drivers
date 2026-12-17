@@ -4,9 +4,10 @@ uint16_t AHB_Prescaler[] = {2,4,8,16,64,128,256,512};
 uint16_t APB1_Prescaler[] = {2,4,8,16};
 
 static void I2C_GenerateStartCondition(I2C_RegDef_t *pI2Cx);
-static void I2C_ExecuteAddressPhase(I2C_RegDef_t *pI2Cx, uint8_t SlaveAddr);
+static void I2C_ExecuteAddressPhase(I2C_RegDef_t *pI2Cx, uint8_t SlaveAddr,uint8_t type_of_operation);
 static void I2C_ClearADDRFlag(I2C_RegDef_t *pI2Cx);
 static void I2C_GenerateStopCondition(I2C_RegDef_t *pI2Cx);
+static void ACK_Config(I2C_RegDef_t *pI2Cx, uint8_t status);
 //Clock setup
 void I2C_PeriClockControl(I2C_RegDef_t *pI2Cx, uint8_t ENorDI){
 	if(ENorDI == ENABLE){
@@ -134,10 +135,46 @@ void I2C_DeInit(I2C_RegDef_t *pI2Cx){
 }
 
 //Data send and receive
+void I2C_MasterReceiveData(I2C_Handle_t *pI2CHandle, uint8_t *pRxBuffer, uint32_t len, uint8_t SlaveAddr){
+	I2C_GenerateStartCondition(pI2CHandle->pI2Cx);
+	while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_SB));
+	I2C_ExecuteAddressPhase(pI2CHandle->pI2Cx, SlaveAddr,READ);
+	while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_ADDR));
+	if(len == 1){
+		ACK_Config(pI2CHandle->pI2Cx, DISABLE);
+		I2C_ClearADDRFlag(pI2CHandle->pI2Cx);
+		while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_RXNE));
+		I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
+		*pRxBuffer = pI2CHandle->pI2Cx->I2C_DR;
+		return;
+	}
+	if(len > 1){
+		I2C_ClearADDRFlag(pI2CHandle->pI2Cx);
+		for(uint32_t i = len; i > 0; i--){
+			while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_RXNE));
+			if(i == 2){
+				ACK_Config(pI2CHandle->pI2Cx, DISABLE);
+				I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
+			}
+			*pRxBuffer = pI2CHandle->pI2Cx->I2C_DR;
+			pRxBuffer++;
+		}
+	}
+	ACK_Config(pI2CHandle->pI2Cx, ENABLE);
+}
+
+static void ACK_Config(I2C_RegDef_t *pI2Cx, uint8_t status){
+	if(status == DISABLE){
+		pI2Cx->I2C_CR1 &=~ (1 << I2C_CR1_ACK);
+	}else{
+		pI2Cx->I2C_CR1 |= (1 << I2C_CR1_ACK);
+	}
+}
+
 void I2C_MasterSendData(I2C_Handle_t *pI2CHandle, uint8_t *pTxBuffer, uint32_t len, uint8_t SlaveAddr){
 	I2C_GenerateStartCondition(pI2CHandle->pI2Cx);
 	while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_SB));
-	I2C_ExecuteAddressPhase(pI2CHandle->pI2Cx, SlaveAddr);
+	I2C_ExecuteAddressPhase(pI2CHandle->pI2Cx, SlaveAddr,WRITE);
 	while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_ADDR));
 	I2C_ClearADDRFlag(pI2CHandle->pI2Cx);
 	while(len > 0){
@@ -159,8 +196,15 @@ static void I2C_GenerateStopCondition(I2C_RegDef_t *pI2Cx){
 }
 
 
-static void I2C_ExecuteAddressPhase(I2C_RegDef_t *pI2Cx, uint8_t SlaveAddr){
-	pI2Cx->I2C_DR = (SlaveAddr << 1);
+static void I2C_ExecuteAddressPhase(I2C_RegDef_t *pI2Cx, uint8_t SlaveAddr, uint8_t type_of_operation){
+	if(type_of_operation == WRITE){
+		pI2Cx->I2C_DR = (SlaveAddr << 1);
+	}else{
+		SlaveAddr = SlaveAddr << 1;
+		SlaveAddr |= 1;
+		pI2Cx->I2C_DR = SlaveAddr;
+	}
+
 }
 
 static void I2C_ClearADDRFlag(I2C_RegDef_t *pI2Cx){
