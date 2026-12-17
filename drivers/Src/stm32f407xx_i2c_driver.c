@@ -142,9 +142,9 @@ void I2C_MasterReceiveData(I2C_Handle_t *pI2CHandle, uint8_t *pRxBuffer, uint32_
 	while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_ADDR));
 	if(len == 1){
 		I2C_ACK_Config(pI2CHandle->pI2Cx, I2C_ACK_DI);
-		I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
 		I2C_ClearADDRFlag(pI2CHandle->pI2Cx);
 		while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_RXNE));
+		I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
 		*pRxBuffer = pI2CHandle->pI2Cx->I2C_DR;
 		return;
 	}
