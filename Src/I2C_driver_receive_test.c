@@ -56,6 +56,8 @@ int main(void){
 
 	I2C_Init(&i2c1);
 	I2C_peripheral_control(I2C1, ENABLE);
+	I2C_ACK_Config(I2C1, I2C_ACK_EN);
+
 	while(1){
 		while(!GPIO_ReadFromInputPin(GPIOA, INTERNAL_BUTTON));
 		delay();

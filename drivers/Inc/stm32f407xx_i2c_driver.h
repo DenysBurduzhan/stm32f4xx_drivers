@@ -68,6 +68,8 @@ void I2C_MasterSendData(I2C_Handle_t *pI2CHandle, uint8_t *pTxBuffer, uint32_t l
 //get flag status
 uint8_t I2C_getFlagStatus(I2C_RegDef_t *pI2Cx, uint32_t flag);
 
+//ACK config
+void I2C_ACK_Config(I2C_RegDef_t *pI2Cx, uint8_t status);
 
 //ISR cnfg and handling
 void I2C_IRQConfig(uint8_t IRQNumber, uint8_t ENorDI);
