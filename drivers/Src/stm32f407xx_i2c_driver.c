@@ -229,6 +229,13 @@ uint8_t I2C_getFlagStatus(I2C_RegDef_t *pI2Cx, uint32_t flag){
 	return FLAG_RESET;
 }
 
+uint8_t I2C_MasterReceiveDataIT(I2C_Handle_t *pI2CHandle, uint8_t *pRxBuffer, uint32_t len, uint8_t SlaveAddr, uint8_t Sr){
+
+}
+uint8_t I2C_MasterSendDataIT(I2C_Handle_t *pI2CHandle, uint8_t *pTxBuffer, uint32_t len, uint8_t SlaveAddr, uint8_t Sr){
+
+}
+
 //ISR cnfg and handling
 void I2C_IRQConfig(uint8_t IRQNumber, uint8_t ENorDI){
 	uint8_t iprx = IRQNumber / 32;
