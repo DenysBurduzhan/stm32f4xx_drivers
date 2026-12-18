@@ -325,11 +325,12 @@ uint8_t SPI_ReceiveDataIT(SPI_Handle_t *pSPI_handle, uint8_t *pRxBuffer, uint32_
  * @Note      - none
  */
 void SPI_IRQConfig(uint8_t IRQNumber, uint8_t ENorDI){
-	uint8_t remain = IRQNumber % 32;
+	uint8_t iprx = IRQNumber / 32;
+	uint8_t sector = IRQNumber % 32;
 	if(ENorDI == ENABLE){
-		*NVIC_ISER1 = (1 << remain);
+		*(NVIC_ISER0 + iprx) = (1 << sector);
 	}else{
-		*NVIC_ICER1 = (1 << remain);
+		*(NVIC_ICER0 + iprx) = (1 << sector);
 	}
 }
 

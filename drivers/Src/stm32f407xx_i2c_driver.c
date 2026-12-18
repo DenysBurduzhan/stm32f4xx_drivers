@@ -230,10 +230,42 @@ uint8_t I2C_getFlagStatus(I2C_RegDef_t *pI2Cx, uint32_t flag){
 }
 
 uint8_t I2C_MasterReceiveDataIT(I2C_Handle_t *pI2CHandle, uint8_t *pRxBuffer, uint32_t len, uint8_t SlaveAddr, uint8_t Sr){
+	uint8_t busystate = pI2CHandle->stateTXRX;
+
+	if((busystate != I2C_BUSY_IN_RX) && (busystate != I2C_BUSY_IN_TX)){
+		pI2CHandle->pRxBuffer = pRxBuffer;
+		pI2CHandle->lenRX = len;
+		pI2CHandle->stateTXRX = I2C_BUSY_IN_RX;
+		pI2CHandle->RxSize = len;
+		pI2CHandle->DevAddr = SlaveAddr;
+		pI2CHandle->Sr = Sr;
+		I2C_GenerateStartCondition(pI2CHandle->pI2Cx);
+		pI2CHandle->pI2Cx->I2C_CR2 |= (1 << I2C_CR2_ITBUFEN);
+		pI2CHandle->pI2Cx->I2C_CR2 |= (1 << I2C_CR2_ITEVTEN);
+		pI2CHandle->pI2Cx->I2C_CR2 |= (1 << I2C_CR2_ITERREN);
+
+	}
+
+	return busystate;
 
 }
 uint8_t I2C_MasterSendDataIT(I2C_Handle_t *pI2CHandle, uint8_t *pTxBuffer, uint32_t len, uint8_t SlaveAddr, uint8_t Sr){
+	uint8_t busystate = pI2CHandle->stateTXRX;
 
+		if((busystate != I2C_BUSY_IN_RX) && (busystate != I2C_BUSY_IN_TX)){
+			pI2CHandle->pTxBuffer = pTxBuffer;
+			pI2CHandle->lenTX = len;
+			pI2CHandle->stateTXRX = I2C_BUSY_IN_TX;
+			pI2CHandle->DevAddr = SlaveAddr;
+			pI2CHandle->Sr = Sr;
+			I2C_GenerateStartCondition(pI2CHandle->pI2Cx);
+			pI2CHandle->pI2Cx->I2C_CR2 |= (1 << I2C_CR2_ITBUFEN);
+			pI2CHandle->pI2Cx->I2C_CR2 |= (1 << I2C_CR2_ITEVTEN);
+			pI2CHandle->pI2Cx->I2C_CR2 |= (1 << I2C_CR2_ITERREN);
+
+		}
+
+		return busystate;
 }
 
 //ISR cnfg and handling

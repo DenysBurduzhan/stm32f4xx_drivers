@@ -58,9 +58,9 @@ typedef struct{
 #define I2C_EN_SR SET
 
 //I2C application states
-#define I2C_READY
-#define I2C_BUSY_IN_RX
-#define I2C_BUSY_IN_TX
+#define I2C_READY 0
+#define I2C_BUSY_IN_RX 1
+#define I2C_BUSY_IN_TX 2
 
 //peripheral functions
 
