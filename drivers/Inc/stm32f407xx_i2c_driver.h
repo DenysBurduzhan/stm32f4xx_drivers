@@ -15,6 +15,14 @@ typedef struct{
 typedef struct{
 	I2C_RegDef_t *pI2Cx;
 	I2C_Config_t config;
+	uint8_t *pTxBuffer;
+	uint8_t *pRxBuffer;
+	uint32_t lenTX;
+	uint32_t lenRX;
+	uint8_t stateTXRX;
+	uint8_t DevAddr;
+	uint32_t RxSize;
+	uint8_t Sr;
 }I2C_Handle_t;
 
 //I2C SCLSpeed
