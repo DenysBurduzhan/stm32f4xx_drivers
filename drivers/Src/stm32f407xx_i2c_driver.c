@@ -294,7 +294,11 @@ void I2C_EV_IRQHandler(I2C_Handle_t *pI2CHandle){
 
 	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_SB);
 	if(temp1 && temp3){
-		//SB
+		if(pI2CHandle->stateTXRX == I2C_BUSY_IN_TX){
+			I2C_ExecuteAddressPhase(pI2CHandle->pI2Cx, pI2CHandle->config.I2C_DeviceAddress, WRITE);
+		}else if(pI2CHandle->stateTXRX == I2C_BUSY_IN_RX){
+			I2C_ExecuteAddressPhase(pI2CHandle->pI2Cx, pI2CHandle->config.I2C_DeviceAddress, READ);
+		}
 	}
 
 	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_ADDR);
