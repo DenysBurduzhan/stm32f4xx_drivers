@@ -287,7 +287,40 @@ void I2C_IRQ_Priority_Cnfg(uint8_t IRQNumber, uint8_t IRQPriority){
 }
 
 void I2C_EV_IRQHandler(I2C_Handle_t *pI2CHandle){
+	uint32_t temp1, temp2, temp3;
 
+	temp1 = pI2CHandle->pI2Cx->I2C_CR2 & (1 << I2C_CR2_ITEVTEN);
+	temp2 = pI2CHandle->pI2Cx->I2C_CR2 & (1 << I2C_CR2_ITBUFEN);
+
+	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_SB);
+	if(temp1 && temp3){
+		//SB
+	}
+
+	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_ADDR);
+	if(temp1 && temp3){
+		//ADDR
+	}
+
+	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_BTF);
+	if(temp1 && temp3){
+		//BTF
+	}
+
+	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_STOPF);
+	if(temp1 && temp3){
+		//STOPF
+	}
+
+	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_RXNE);
+	if(temp2 && temp3){
+		//RXNE
+	}
+
+	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_TXE);
+	if(temp2 && temp3){
+		//TXE
+	}
 }
 
 void I2C_ER_IRQHandler(I2C_Handle_t *pI2CHandle){
