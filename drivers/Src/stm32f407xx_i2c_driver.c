@@ -303,7 +303,7 @@ void I2C_EV_IRQHandler(I2C_Handle_t *pI2CHandle){
 
 	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_ADDR);
 	if(temp1 && temp3){
-		//ADDR
+		I2C_ClearADDRFlag(pI2CHandle->pI2Cx);
 	}
 
 	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_BTF);
