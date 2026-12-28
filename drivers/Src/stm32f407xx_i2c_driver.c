@@ -325,7 +325,8 @@ void I2C_EV_IRQHandler(I2C_Handle_t *pI2CHandle){
 
 	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_STOPF);
 	if(temp1 && temp3){
-		//STOPF
+		pI2CHandle->pI2Cx->I2C_CR1 |= 0x0000;
+//I2C_ApplicationEvent_CallBack(pI2CHandle->pI2Cx, I2C_EV_TX_STOP);
 	}
 
 	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_RXNE);
