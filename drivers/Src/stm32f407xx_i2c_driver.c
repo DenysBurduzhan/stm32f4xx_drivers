@@ -5,9 +5,11 @@ uint16_t APB1_Prescaler[] = {2,4,8,16};
 
 static void I2C_GenerateStartCondition(I2C_RegDef_t *pI2Cx);
 static void I2C_ExecuteAddressPhase(I2C_RegDef_t *pI2Cx, uint8_t SlaveAddr,uint8_t type_of_operation);
-static void I2C_ClearADDRFlag(I2C_RegDef_t *pI2Cx);
+static void I2C_ClearADDRFlag(I2C_Handle_t *pI2CHandle);
 static void I2C_GenerateStopCondition(I2C_RegDef_t *pI2Cx);
 void I2C_ACK_Config(I2C_RegDef_t *pI2Cx, uint8_t status);
+static void I2C_MasterHandleRXNEInterrupt(I2C_Handle_t *pI2CHandle);
+static void I2C_MasterHandleTXEInterrupt(I2C_Handle_t *pI2CHandle);
 //Clock setup
 void I2C_PeriClockControl(I2C_RegDef_t *pI2Cx, uint8_t ENorDI){
 	if(ENorDI == ENABLE){
@@ -142,7 +144,7 @@ void I2C_MasterReceiveData(I2C_Handle_t *pI2CHandle, uint8_t *pRxBuffer, uint32_
 	while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_ADDR));
 	if(len == 1){
 		I2C_ACK_Config(pI2CHandle->pI2Cx, I2C_ACK_DI);
-		I2C_ClearADDRFlag(pI2CHandle->pI2Cx);
+		I2C_ClearADDRFlag(pI2CHandle);
 		while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_RXNE));
 		if(Sr == I2C_DI_SR){
 			I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
@@ -150,7 +152,7 @@ void I2C_MasterReceiveData(I2C_Handle_t *pI2CHandle, uint8_t *pRxBuffer, uint32_
 		*pRxBuffer = pI2CHandle->pI2Cx->I2C_DR;
 	}
 	if(len > 1){
-		I2C_ClearADDRFlag(pI2CHandle->pI2Cx);
+		I2C_ClearADDRFlag(pI2CHandle);
 		for(uint32_t i = len; i > 0; i--){
 			while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_RXNE));
 			if(i == 2){
@@ -181,7 +183,7 @@ void I2C_MasterSendData(I2C_Handle_t *pI2CHandle, uint8_t *pTxBuffer, uint32_t l
 	while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_SB));
 	I2C_ExecuteAddressPhase(pI2CHandle->pI2Cx, SlaveAddr,WRITE);
 	while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_ADDR));
-	I2C_ClearADDRFlag(pI2CHandle->pI2Cx);
+	I2C_ClearADDRFlag(pI2CHandle);
 	while(len > 0){
 		while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_TXE));
 		pI2CHandle->pI2Cx->I2C_DR = *pTxBuffer;
@@ -215,10 +217,27 @@ static void I2C_ExecuteAddressPhase(I2C_RegDef_t *pI2Cx, uint8_t SlaveAddr, uint
 
 }
 
-static void I2C_ClearADDRFlag(I2C_RegDef_t *pI2Cx){
-	uint32_t dummyRead = pI2Cx->I2C_SR1;
-	dummyRead = pI2Cx->I2C_SR2;
-	(void)dummyRead;
+static void I2C_ClearADDRFlag(I2C_Handle_t *pI2CHandle){
+	uint32_t dummy_read;
+	if(pI2CHandle->pI2Cx->I2C_SR2 & (1 << I2C_SR2_MSL)){
+		if(pI2CHandle->stateTXRX == I2C_BUSY_IN_RX){
+			if(pI2CHandle->RxSize == 1){
+				I2C_ACK_Config(pI2CHandle->pI2Cx, DISABLE);
+
+				dummy_read = pI2CHandle->pI2Cx->I2C_SR1;
+				dummy_read = pI2CHandle->pI2Cx->I2C_SR2;
+				(void)dummy_read;
+			}
+		}else{
+			dummy_read = pI2CHandle->pI2Cx->I2C_SR1;
+			dummy_read = pI2CHandle->pI2Cx->I2C_SR2;
+			(void)dummy_read;
+		}
+	}else{
+		dummy_read = pI2CHandle->pI2Cx->I2C_SR1;
+		dummy_read = pI2CHandle->pI2Cx->I2C_SR2;
+		(void)dummy_read;
+	}
 }
 
 //get flag status
@@ -303,7 +322,7 @@ void I2C_EV_IRQHandler(I2C_Handle_t *pI2CHandle){
 
 	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_ADDR);
 	if(temp1 && temp3){
-		I2C_ClearADDRFlag(pI2CHandle->pI2Cx);
+		I2C_ClearADDRFlag(pI2CHandle);
 	}
 
 	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_BTF);
@@ -314,8 +333,8 @@ void I2C_EV_IRQHandler(I2C_Handle_t *pI2CHandle){
 					if(pI2CHandle->Sr == I2C_DI_SR)
 						I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
 
-//					I2C_CloseSendData();
-//					I2C_ApplicationEvent_CallBack(pI2CHandle->pI2Cx, I2C_EV_TX_CMPLT);
+					//					I2C_CloseSendData();
+					//					I2C_ApplicationEvent_CallBack(pI2CHandle->pI2Cx, I2C_EV_TX_CMPLT);
 				}
 			}
 		}else if(pI2CHandle->stateTXRX == I2C_BUSY_IN_RX){
@@ -326,17 +345,57 @@ void I2C_EV_IRQHandler(I2C_Handle_t *pI2CHandle){
 	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_STOPF);
 	if(temp1 && temp3){
 		pI2CHandle->pI2Cx->I2C_CR1 |= 0x0000;
-//I2C_ApplicationEvent_CallBack(pI2CHandle->pI2Cx, I2C_EV_TX_STOP);
-	}
-
-	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_RXNE);
-	if(temp2 && temp3){
-		//RXNE
+		//I2C_ApplicationEvent_CallBack(pI2CHandle->pI2Cx, I2C_EV_TX_STOP);
 	}
 
 	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_TXE);
-	if(temp2 && temp3){
-		//TXE
+	if(temp1 && temp2 && temp3){
+		if(pI2CHandle->pI2Cx->I2C_SR2 & (1 << I2C_SR2_MSL)){
+			if(pI2CHandle->stateTXRX == I2C_BUSY_IN_TX){
+				I2C_MasterHandleTXEInterrupt(pI2CHandle);
+			}
+		}
+	}
+
+	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_RXNE);
+	if(temp1 && temp2 && temp3){
+		if(!(pI2CHandle->pI2Cx->I2C_SR2 & (1 << I2C_SR2_MSL))){
+			if(pI2CHandle->stateTXRX == I2C_BUSY_IN_RX){
+				I2C_MasterHandleRXNEInterrupt(pI2CHandle);
+			}
+		}
+	}
+}
+
+static void I2C_MasterHandleTXEInterrupt(I2C_Handle_t *pI2CHandle){
+	if(pI2CHandle->lenTX > 0){
+		pI2CHandle->pI2Cx->I2C_DR = *(pI2CHandle->pTxBuffer);
+		pI2CHandle->lenTX--;
+		pI2CHandle->pTxBuffer++;
+	}
+}
+
+static void I2C_MasterHandleRXNEInterrupt(I2C_Handle_t *pI2CHandle){
+	if(pI2CHandle->RxSize == 1){
+		*pI2CHandle->pRxBuffer = pI2CHandle->pI2Cx->I2C_DR ;
+		pI2CHandle->lenRX--;
+	}
+
+	if(pI2CHandle->RxSize > 1){
+		if(pI2CHandle->lenRX == 2){
+			I2C_ACK_Config(pI2CHandle->pI2Cx, DISABLE);
+		}
+		*pI2CHandle->pRxBuffer = pI2CHandle->pI2Cx->I2C_DR ;
+		pI2CHandle->pRxBuffer++;
+		pI2CHandle->lenRX--;
+	}
+
+	if(pI2CHandle->lenRX == 0){
+		if(pI2CHandle->Sr == I2C_DI_SR)
+			I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
+
+		//I2C_CloseReceiveData();
+		//I2C_ApplicationEvent_CallBack(pI2CHandle->pI2Cx, I2C_EV_TX_CMPLT);
 	}
 }
 
