@@ -286,6 +286,14 @@ void I2C_IRQ_Priority_Cnfg(uint8_t IRQNumber, uint8_t IRQPriority){
 	*(NVIC_IPR_BASE_ADDR + iprx) |= ((uint32_t)IRQPriority << shift_to);
 }
 
+void I2C_EV_IRQHandler(I2C_Handle_t *pI2CHandle){
+
+}
+
+void I2C_ER_IRQHandler(I2C_Handle_t *pI2CHandle){
+
+}
+
 //Application callback
 void I2C_ApplicationEvent_CallBack(I2C_Handle_t *pI2C_handle, uint8_t event){
 
