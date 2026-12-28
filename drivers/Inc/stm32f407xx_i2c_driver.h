@@ -101,6 +101,10 @@ void I2C_ACK_Config(I2C_RegDef_t *pI2Cx, uint8_t status);
 void I2C_IRQConfig(uint8_t IRQNumber, uint8_t ENorDI);
 void I2C_IRQ_Priority_Cnfg(uint8_t IRQNumber, uint8_t IRQPriority);
 
+//ISR close methods
+void I2C_CloseReceiveData(I2C_Handle_t *pI2CHandle);
+void I2C_CloseSendData(I2C_Handle_t *pI2CHandle);
+
 //Application callback
 void I2C_ApplicationEvent_CallBack(I2C_Handle_t *pI2C_handle, uint8_t event);
 
