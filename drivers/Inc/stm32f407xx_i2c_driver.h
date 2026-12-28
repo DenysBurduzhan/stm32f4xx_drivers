@@ -57,6 +57,12 @@ typedef struct{
 #define I2C_DI_SR RESET
 #define I2C_EN_SR SET
 
+// I2C application event macros
+#define I2C_EV_TX_CMPLT 0
+#define I2C_EV_RX_CMPLT 1
+#define I2C_EV_STOP 2
+
+
 //I2C application states
 #define I2C_READY 0
 #define I2C_BUSY_IN_RX 1
