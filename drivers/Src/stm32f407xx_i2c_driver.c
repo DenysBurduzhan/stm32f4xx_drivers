@@ -308,7 +308,19 @@ void I2C_EV_IRQHandler(I2C_Handle_t *pI2CHandle){
 
 	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_BTF);
 	if(temp1 && temp3){
-		//BTF
+		if(pI2CHandle->stateTXRX == I2C_BUSY_IN_TX){
+			if(pI2CHandle->pI2Cx->I2C_SR1 & (1 << I2C_SR1_TXE)){
+				if(pI2CHandle->lenTX == 0){
+					if(pI2CHandle->Sr == I2C_DI_SR)
+						I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
+
+//					I2C_CloseSendData();
+//					I2C_ApplicationEvent_CallBack(pI2CHandle->pI2Cx, I2C_EV_TX_CMPLT);
+				}
+			}
+		}else if(pI2CHandle->stateTXRX == I2C_BUSY_IN_RX){
+			;
+		}
 	}
 
 	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_STOPF);
