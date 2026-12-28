@@ -335,7 +335,7 @@ void I2C_EV_IRQHandler(I2C_Handle_t *pI2CHandle){
 						I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
 
 					I2C_CloseSendData(pI2CHandle);
-					I2C_ApplicationEvent_CallBack(pI2CHandle, I2C_EV_TX_CMPLT);
+					I2C_ApplicationEvent_Callback(pI2CHandle, I2C_EV_TX_CMPLT);
 				}
 			}
 		}else if(pI2CHandle->stateTXRX == I2C_BUSY_IN_RX){
@@ -346,7 +346,7 @@ void I2C_EV_IRQHandler(I2C_Handle_t *pI2CHandle){
 	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_STOPF);
 	if(temp1 && temp3){
 		pI2CHandle->pI2Cx->I2C_CR1 |= 0x0000;
-		I2C_ApplicationEvent_CallBack(pI2CHandle, I2C_EV_STOP);
+		I2C_ApplicationEvent_Callback(pI2CHandle, I2C_EV_STOP);
 	}
 
 	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_TXE);
@@ -396,7 +396,7 @@ static void I2C_MasterHandleRXNEInterrupt(I2C_Handle_t *pI2CHandle){
 			I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
 
 		I2C_CloseReceiveData(pI2CHandle);
-		I2C_ApplicationEvent_CallBack(pI2CHandle, I2C_EV_RX_CMPLT);
+		I2C_ApplicationEvent_Callback(pI2CHandle, I2C_EV_RX_CMPLT);
 	}
 }
 
@@ -425,11 +425,45 @@ void I2C_CloseReceiveData(I2C_Handle_t *pI2CHandle){
 }
 
 void I2C_ER_IRQHandler(I2C_Handle_t *pI2CHandle){
+	uint32_t temp1,temp2;
+	temp1 = pI2CHandle->pI2Cx->I2C_CR2 & (1 << I2C_CR2_ITERREN);
+	temp2 = pI2CHandle->pI2Cx->I2C_SR1 & ( 1<< I2C_SR1_BERR);
+	if(temp1  && temp2){
+
+		pI2CHandle->pI2Cx->I2C_SR1 &= ~( 1 << I2C_SR1_BERR);
+		I2C_ApplicationEvent_Callback(pI2CHandle,I2C_ERROR_BERR);
+	}
+
+	temp1 = pI2CHandle->pI2Cx->I2C_SR1 & ( 1 << I2C_SR1_ARLO );
+	if(temp1  && temp2){
+		pI2CHandle->pI2Cx->I2C_SR1 &= ~( 1 << I2C_SR1_ARLO);
+		I2C_ApplicationEvent_Callback(pI2CHandle,I2C_ERROR_ARLO);
+	}
+
+
+	temp1 = (pI2CHandle->pI2Cx->I2C_SR1) & ( 1 << I2C_SR1_AF);
+	if(temp1  && temp2){
+		pI2CHandle->pI2Cx->I2C_SR1 &= ~( 1 << I2C_SR1_AF);
+		I2C_ApplicationEvent_Callback(pI2CHandle,I2C_ERROR_AF);
+	}
+
+
+	temp1 = (pI2CHandle->pI2Cx->I2C_SR1) & ( 1 << I2C_SR1_OVR);
+	if(temp1  && temp2){
+		pI2CHandle->pI2Cx->I2C_SR1 &= ~( 1 << I2C_SR1_OVR);
+		I2C_ApplicationEvent_Callback(pI2CHandle,I2C_ERROR_OVR);
+	}
+
+	temp1 = (pI2CHandle->pI2Cx->I2C_SR1) & ( 1 << I2C_SR1_TIMEOUT);
+	if(temp1  && temp2){
+		pI2CHandle->pI2Cx->I2C_SR1 &= ~( 1 << I2C_SR1_TIMEOUT);
+		I2C_ApplicationEvent_Callback(pI2CHandle,I2C_ERROR_TIMEOUT);
+	}
 
 }
 
 //Application callback
-void I2C_ApplicationEvent_CallBack(I2C_Handle_t *pI2C_handle, uint8_t event){
+__weak void I2C_ApplicationEvent_Callback(I2C_Handle_t *pI2C_handle, uint8_t event){
 
 }
 

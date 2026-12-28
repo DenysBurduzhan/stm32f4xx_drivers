@@ -68,7 +68,15 @@ typedef struct{
 #define I2C_BUSY_IN_RX 1
 #define I2C_BUSY_IN_TX 2
 
+//I2C application errors
+
+
 //peripheral functions
+#define I2C_ERROR_BERR  3
+#define I2C_ERROR_ARLO  4
+#define I2C_ERROR_AF    5
+#define I2C_ERROR_OVR   6
+#define I2C_ERROR_TIMEOUT 7
 
 //Clock setup
 void I2C_PeriClockControl(I2C_RegDef_t *pI2Cx, uint8_t ENorDI);
@@ -106,7 +114,7 @@ void I2C_CloseReceiveData(I2C_Handle_t *pI2CHandle);
 void I2C_CloseSendData(I2C_Handle_t *pI2CHandle);
 
 //Application callback
-void I2C_ApplicationEvent_CallBack(I2C_Handle_t *pI2C_handle, uint8_t event);
+void I2C_ApplicationEvent_Callback(I2C_Handle_t *pI2C_handle, uint8_t event);
 
 
 #endif /* INC_STM32F407XX_I2C_DRIVER_H_ */
