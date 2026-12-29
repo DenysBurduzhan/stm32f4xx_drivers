@@ -359,7 +359,7 @@ void I2C_EV_IRQHandling(I2C_Handle_t *pI2CHandle){
 
 	temp3 = I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_RXNE);
 	if(temp1 && temp2 && temp3){
-		if(!(pI2CHandle->pI2Cx->I2C_SR2 & (1 << I2C_SR2_MSL))){
+		if(pI2CHandle->pI2Cx->I2C_SR2 & (1 << I2C_SR2_MSL)){
 			if(pI2CHandle->stateTXRX == I2C_BUSY_IN_RX){
 				I2C_MasterHandleRXNEInterrupt(pI2CHandle);
 			}
