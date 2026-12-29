@@ -98,7 +98,7 @@ void I2C1_ER_IRQHandler(void){
 	I2C_ER_IRQHandling(&i2c1);
 }
 
-void SPI_ApplicationEvent_CallBack(SPI_Handle_t *pSPI_handle, uint8_t event){
+void I2C1_ApplicationEvent_Callback(SPI_Handle_t *pSPI_handle, uint8_t event){
 	if(event == I2C_EV_TX_CMPLT){
 		printf("TX is completed\n");
 	}else if(event == I2C_EV_RX_CMPLT){
