@@ -377,23 +377,29 @@ static void I2C_MasterHandleTXEInterrupt(I2C_Handle_t *pI2CHandle){
 
 static void I2C_MasterHandleRXNEInterrupt(I2C_Handle_t *pI2CHandle){
 	if(pI2CHandle->RxSize == 1){
-		*pI2CHandle->pRxBuffer = pI2CHandle->pI2Cx->I2C_DR ;
+		if(pI2CHandle->Sr == I2C_DI_SR)
+			I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
+
+		*pI2CHandle->pRxBuffer = pI2CHandle->pI2Cx->I2C_DR;
 		pI2CHandle->lenRX--;
 	}
 
-	if(pI2CHandle->RxSize > 1){
+	else {
 		if(pI2CHandle->lenRX == 2){
 			I2C_ACK_Config(pI2CHandle->pI2Cx, DISABLE);
 		}
-		*pI2CHandle->pRxBuffer = pI2CHandle->pI2Cx->I2C_DR ;
+
+		if(pI2CHandle->lenRX == 1){
+			if(pI2CHandle->Sr == I2C_DI_SR)
+				I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
+		}
+
+		*pI2CHandle->pRxBuffer = pI2CHandle->pI2Cx->I2C_DR;
 		pI2CHandle->pRxBuffer++;
 		pI2CHandle->lenRX--;
 	}
 
 	if(pI2CHandle->lenRX == 0){
-		if(pI2CHandle->Sr == I2C_DI_SR)
-			I2C_GenerateStopCondition(pI2CHandle->pI2Cx);
-
 		I2C_CloseReceiveData(pI2CHandle);
 		I2C_ApplicationEvent_Callback(pI2CHandle, I2C_EV_RX_CMPLT);
 	}
