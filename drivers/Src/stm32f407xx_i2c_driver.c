@@ -408,7 +408,7 @@ void I2C_CloseReceiveData(I2C_Handle_t *pI2CHandle){
 	pI2CHandle->stateTXRX = I2C_READY;
 	pI2CHandle->RxSize = 0;
 
-	if(pI2CHandle->config.I2C_ACKControl == DISABLE){
+	if(pI2CHandle->config.I2C_ACKControl == I2C_ACK_EN){
 		I2C_ACK_Config(pI2CHandle->pI2Cx, ENABLE);
 	}
 }

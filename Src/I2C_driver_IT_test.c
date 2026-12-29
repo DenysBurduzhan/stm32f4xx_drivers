@@ -76,8 +76,8 @@ int main(void){
 
 		while(I2C_MasterSendDataIT(&i2c1, &command_for_reading_data, 1,SLAVE_ADDR, I2C_DI_SR) != I2C_READY);
 
-		while(I2C_MasterReceiveDataIT(&i2c1, rx_buff, len, SLAVE_ADDR, I2C_DI_SR) != I2C_READY);
 		rx_cmplt = RESET;
+		while(I2C_MasterReceiveDataIT(&i2c1, rx_buff, len, SLAVE_ADDR, I2C_DI_SR) != I2C_READY);
 
 		while(rx_cmplt != SET);
 
@@ -98,7 +98,7 @@ void I2C1_ER_IRQHandler(void){
 	I2C_ER_IRQHandling(&i2c1);
 }
 
-void I2C1_ApplicationEvent_Callback(SPI_Handle_t *pSPI_handle, uint8_t event){
+void I2C_ApplicationEvent_Callback(I2C_Handle_t *pSPI_handle, uint8_t event){
 	if(event == I2C_EV_TX_CMPLT){
 		printf("TX is completed\n");
 	}else if(event == I2C_EV_RX_CMPLT){
@@ -106,7 +106,7 @@ void I2C1_ApplicationEvent_Callback(SPI_Handle_t *pSPI_handle, uint8_t event){
 		rx_cmplt = SET;
 	}else if(event == I2C_ERROR_AF){
 		printf("ERROR: ACK failure\n");
-		I2C_CloseSendData(&i2c1);
+		I2C_CloseSendData(pSPI_handle);
 		I2C_GenerateStopCondition(I2C1);
 		while(1);
 	}
