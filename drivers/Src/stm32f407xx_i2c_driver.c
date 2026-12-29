@@ -6,7 +6,6 @@ uint16_t APB1_Prescaler[] = {2,4,8,16};
 static void I2C_GenerateStartCondition(I2C_RegDef_t *pI2Cx);
 static void I2C_ExecuteAddressPhase(I2C_RegDef_t *pI2Cx, uint8_t SlaveAddr,uint8_t type_of_operation);
 static void I2C_ClearADDRFlag(I2C_Handle_t *pI2CHandle);
-static void I2C_GenerateStopCondition(I2C_RegDef_t *pI2Cx);
 void I2C_ACK_Config(I2C_RegDef_t *pI2Cx, uint8_t status);
 static void I2C_MasterHandleRXNEInterrupt(I2C_Handle_t *pI2CHandle);
 static void I2C_MasterHandleTXEInterrupt(I2C_Handle_t *pI2CHandle);
@@ -202,7 +201,7 @@ static void I2C_GenerateStartCondition(I2C_RegDef_t *pI2Cx){
 	pI2Cx->I2C_CR1 |= (1 << I2C_CR1_START);
 }
 
-static void I2C_GenerateStopCondition(I2C_RegDef_t *pI2Cx){
+void I2C_GenerateStopCondition(I2C_RegDef_t *pI2Cx){
 	pI2Cx->I2C_CR1 |= (1 << I2C_CR1_STOP);
 }
 
@@ -306,7 +305,7 @@ void I2C_IRQ_Priority_Cnfg(uint8_t IRQNumber, uint8_t IRQPriority){
 	*(NVIC_IPR_BASE_ADDR + iprx) |= ((uint32_t)IRQPriority << shift_to);
 }
 
-void I2C_EV_IRQHandler(I2C_Handle_t *pI2CHandle){
+void I2C_EV_IRQHandling(I2C_Handle_t *pI2CHandle){
 	uint32_t temp1, temp2, temp3;
 
 	temp1 = pI2CHandle->pI2Cx->I2C_CR2 & (1 << I2C_CR2_ITEVTEN);
@@ -424,7 +423,7 @@ void I2C_CloseReceiveData(I2C_Handle_t *pI2CHandle){
 
 }
 
-void I2C_ER_IRQHandler(I2C_Handle_t *pI2CHandle){
+void I2C_ER_IRQHandling(I2C_Handle_t *pI2CHandle){
 	uint32_t temp1,temp2;
 	temp1 = pI2CHandle->pI2Cx->I2C_CR2 & (1 << I2C_CR2_ITERREN);
 	temp2 = pI2CHandle->pI2Cx->I2C_SR1 & ( 1<< I2C_SR1_BERR);

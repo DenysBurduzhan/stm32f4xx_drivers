@@ -83,6 +83,7 @@ void I2C_PeriClockControl(I2C_RegDef_t *pI2Cx, uint8_t ENorDI);
 
 //I2C peripheral control
 void I2C_peripheral_control(I2C_RegDef_t *pI2Cx, uint8_t ENorDI);
+void I2C_GenerateStopCondition(I2C_RegDef_t *pI2Cx);
 
 //Init and De-Init
 void I2C_Init(I2C_Handle_t *pI2C_handle);
@@ -108,6 +109,8 @@ void I2C_ACK_Config(I2C_RegDef_t *pI2Cx, uint8_t status);
 //ISR cnfg and handling
 void I2C_IRQConfig(uint8_t IRQNumber, uint8_t ENorDI);
 void I2C_IRQ_Priority_Cnfg(uint8_t IRQNumber, uint8_t IRQPriority);
+void I2C_EV_IRQHandling(I2C_Handle_t *pI2CHandle);
+void I2C_ER_IRQHandling(I2C_Handle_t *pI2CHandle);
 
 //ISR close methods
 void I2C_CloseReceiveData(I2C_Handle_t *pI2CHandle);
