@@ -34,9 +34,9 @@ void I2C_PeriClockControl(I2C_RegDef_t *pI2Cx, uint8_t ENorDI){
 //I2C peripheral control
 void I2C_peripheral_control(I2C_RegDef_t *pI2Cx, uint8_t ENorDI){
 	if(ENorDI == ENABLE){
-		pI2Cx->I2C_CR1 |= 1 << I2C_CR1_PE;
+		pI2Cx->I2C_CR1 |= (1 << I2C_CR1_PE);
 	}else{
-		pI2Cx->I2C_CR1 &=~ 1 << I2C_CR1_PE;
+		pI2Cx->I2C_CR1 &=~ (1 << I2C_CR1_PE);
 	}
 }
 
@@ -362,7 +362,7 @@ void I2C_EV_IRQHandling(I2C_Handle_t *pI2CHandle){
 				I2C_MasterHandleTXEInterrupt(pI2CHandle);
 			}
 		}else{
-			if(pI2CHandle->pI2Cx->I2C_CR2 & (1 << I2C_SR2_TRA)){
+			if(pI2CHandle->pI2Cx->I2C_SR2 & (1 << I2C_SR2_TRA)){
 				I2C_ApplicationEvent_Callback(pI2CHandle, I2C_EV_DATA_REQ);
 			}
 		}
@@ -375,7 +375,7 @@ void I2C_EV_IRQHandling(I2C_Handle_t *pI2CHandle){
 				I2C_MasterHandleRXNEInterrupt(pI2CHandle);
 			}
 		}else{
-			if(!(pI2CHandle->pI2Cx->I2C_CR2 & (1 << I2C_SR2_TRA))){
+			if(!(pI2CHandle->pI2Cx->I2C_SR2 & (1 << I2C_SR2_TRA))){
 				I2C_ApplicationEvent_Callback(pI2CHandle, I2C_EV_DATA_REC);
 			}
 		}
