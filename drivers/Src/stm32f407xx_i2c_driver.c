@@ -137,6 +137,13 @@ void I2C_DeInit(I2C_RegDef_t *pI2Cx){
 }
 
 //Data send and receive
+uint8_t I2C_SlaveReceiveData(I2C_RegDef_t *pI2Cx){
+	return (uint8_t) pI2Cx->I2C_DR;
+}
+void I2C_SlaveSendData(I2C_RegDef_t *pI2Cx, uint8_t data){
+	pI2Cx->I2C_DR = data;
+}
+
 void I2C_MasterReceiveData(I2C_Handle_t *pI2CHandle, uint8_t *pRxBuffer, uint32_t len, uint8_t SlaveAddr, uint8_t Sr){
 	I2C_GenerateStartCondition(pI2CHandle->pI2Cx);
 	while(!I2C_getFlagStatus(pI2CHandle->pI2Cx, I2C_FLAG_SB));
