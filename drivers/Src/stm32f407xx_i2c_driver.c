@@ -381,6 +381,18 @@ void I2C_EV_IRQHandling(I2C_Handle_t *pI2CHandle){
 		}
 	}
 }
+void I2C_SlaveEnableDisableCallbackEv(I2C_RegDef_t *pI2Cx, uint8_t states)
+{
+	if(states == ENABLE){
+		pI2Cx->I2C_CR2 |= (1 << I2C_CR2_ITEVTEN);
+		pI2Cx->I2C_CR2 |= (1 << I2C_CR2_ITBUFEN);
+		pI2Cx->I2C_CR2 |= (1 << I2C_CR2_ITERREN);
+	}else{
+		pI2Cx->I2C_CR2 &=~ (1 << I2C_CR2_ITEVTEN);
+		pI2Cx->I2C_CR2 &=~ (1 << I2C_CR2_ITBUFEN);
+		pI2Cx->I2C_CR2 &=~ (1 << I2C_CR2_ITERREN);
+	}
+}
 
 static void I2C_MasterHandleTXEInterrupt(I2C_Handle_t *pI2CHandle){
 	if(pI2CHandle->lenTX > 0){
