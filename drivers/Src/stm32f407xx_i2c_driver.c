@@ -361,6 +361,10 @@ void I2C_EV_IRQHandling(I2C_Handle_t *pI2CHandle){
 			if(pI2CHandle->stateTXRX == I2C_BUSY_IN_TX){
 				I2C_MasterHandleTXEInterrupt(pI2CHandle);
 			}
+		}else{
+			if(pI2CHandle->pI2Cx->I2C_CR2 & (1 << I2C_SR2_TRA)){
+				I2C_ApplicationEvent_Callback(pI2CHandle, I2C_EV_DATA_REQ);
+			}
 		}
 	}
 
@@ -369,6 +373,10 @@ void I2C_EV_IRQHandling(I2C_Handle_t *pI2CHandle){
 		if(pI2CHandle->pI2Cx->I2C_SR2 & (1 << I2C_SR2_MSL)){
 			if(pI2CHandle->stateTXRX == I2C_BUSY_IN_RX){
 				I2C_MasterHandleRXNEInterrupt(pI2CHandle);
+			}
+		}else{
+			if(!(pI2CHandle->pI2Cx->I2C_CR2 & (1 << I2C_SR2_TRA))){
+				I2C_ApplicationEvent_Callback(pI2CHandle, I2C_EV_DATA_REC);
 			}
 		}
 	}
